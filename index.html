@@ -407,6 +407,40 @@
             pointer-events: none;
         }
         #toast.show { transform: translateX(-50%) translateY(0); }
+
+        .start-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78em;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        .start-row input[type="date"] {
+            flex: 1;
+            min-width: 0;
+            padding: 5px 8px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(241, 245, 249, 0.8);
+            color: var(--text-main);
+            font-size: 1em;
+            font-family: inherit;
+        }
+        .today-btn {
+            background: rgba(142, 68, 173, 0.1);
+            border: 1px solid rgba(142, 68, 173, 0.25);
+            color: var(--accent-purple);
+            padding: 5px 12px;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .today-btn:active { background: rgba(142, 68, 173, 0.25); }
+        .week-chip.now { border-color: var(--accent-purple); box-shadow: inset 0 0 0 1px var(--accent-purple); }
+        .day-tab.today { border-color: var(--accent-orange); }
     </style>
 </head>
 <body>
@@ -429,6 +463,11 @@
         <div class="week-header">
             <span id="phase-title">Phase 1: Foundation & Mobility (Weeks 1-4)</span>
             <span id="week-label">Week 1</span>
+        </div>
+        <div class="start-row">
+            <label for="start-date">Week 1 starts</label>
+            <input type="date" id="start-date" onchange="setProgramStart(this.value)">
+            <button class="today-btn" onclick="goToToday()">Today</button>
         </div>
         <div class="week-slider-wrapper" id="week-slider"></div>
     </div>
@@ -481,25 +520,119 @@
         };
 
         const standardOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+        const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const TOTAL_WEEKS = 12;
 
-        function getWeekSequence(weekNum) {
-            let startAnchor = localStorage.getItem(`w${weekNum}-start-anchor`);
-            if (!startAnchor) {
-                startAnchor = "Wednesday";
+        // ---------- Date helpers (schedule is calendar-based: every week runs Mon-Sun) ----------
+        function toISO(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+        function parseISO(s) {
+            const [y, m, d] = s.split('-').map(Number);
+            return new Date(y, m - 1, d);
+        }
+        function startOfDay(d) {
+            return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        }
+        function mondayOf(d) {
+            const x = startOfDay(d);
+            x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
+            return x;
+        }
+        function defaultProgramStart() {
+            const t = startOfDay(new Date());
+            if (t.getDay() === 0) { t.setDate(t.getDate() + 1); return t; } // Sunday -> next Monday
+            return mondayOf(t);
+        }
+        function getProgramStart() {
+            const s = localStorage.getItem('app_program_start');
+            return s ? mondayOf(parseISO(s)) : defaultProgramStart();
+        }
+        function getDayDate(weekNum, dayIdx) {
+            const d = getProgramStart();
+            d.setDate(d.getDate() + (weekNum - 1) * 7 + dayIdx);
+            return d;
+        }
+        function fmtShort(d) {
+            return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+        }
+        function fmtRange(weekNum) {
+            return `${fmtShort(getDayDate(weekNum, 0))} – ${fmtShort(getDayDate(weekNum, 6))}`;
+        }
+        function sameDay(a, b) {
+            return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+        }
+        // Where does a given date fall in the 12-week program?
+        function positionForDate(date) {
+            const diff = Math.round((startOfDay(date) - getProgramStart()) / 86400000);
+            if (diff < 0) return { week: 1, day: 0 };
+            const w = Math.floor(diff / 7);
+            if (w >= TOTAL_WEEKS) return { week: TOTAL_WEEKS, day: 6 };
+            return { week: w + 1, day: diff % 7 };
+        }
+        function getWeekSequence() {
+            return standardOrder.slice();
+        }
+
+        // One-time migration: old versions anchored each week to the day of the first checkbox.
+        // Re-key saved progress so it lands on the correct Monday-Sunday slot.
+        function migrateLegacySchedule() {
+            if (localStorage.getItem('app_schedule_v2')) return;
+            for (let w = 1; w <= TOTAL_WEEKS; w++) {
+                const anchor = localStorage.getItem(`w${w}-start-anchor`);
+                if (!anchor) continue;
+                const a = standardOrder.indexOf(anchor);
+                if (a < 0) continue;
+                const moves = [];
+                for (let oldIdx = 0; oldIdx < 7; oldIdx++) {
+                    const newIdx = (a + oldIdx) % 7;
+                    for (let e = 0; e < 5; e++) moves.push([`w${w}-d${oldIdx}-ex${e}`, `w${w}-d${newIdx}-ex${e}`]);
+                    for (let m = 0; m < 5; m++) moves.push([`w${w}-diet-${oldIdx}-${m}`, `w${w}-diet-${newIdx}-${m}`]);
+                }
+                const values = moves.map(([o, n]) => [n, localStorage.getItem(o)]);
+                moves.forEach(([o]) => localStorage.removeItem(o));
+                values.forEach(([n, v]) => { if (v !== null) localStorage.setItem(n, v); });
+                localStorage.removeItem(`w${w}-start-anchor`);
             }
-            const startIndex = standardOrder.indexOf(startAnchor);
-            let sequence = [];
-            for (let i = 0; i < 7; i++) {
-                sequence.push(standardOrder[(startIndex + i) % 7]);
-            }
-            return sequence;
+            localStorage.setItem('app_schedule_v2', '1');
+            localStorage.removeItem('app_current_week');
+            localStorage.removeItem('app_active_day_index');
         }
 
         let currentView = localStorage.getItem('app_current_view') || 'workout';
         let currentWeek = parseInt(localStorage.getItem('app_current_week')) || 1;
         let activeDayIndex = parseInt(localStorage.getItem('app_active_day_index')) || 0;
 
+        function saveCursor() {
+            localStorage.setItem('app_current_week', currentWeek);
+            localStorage.setItem('app_active_day_index', activeDayIndex);
+        }
+
+        function jumpToToday() {
+            const pos = positionForDate(new Date());
+            currentWeek = pos.week;
+            activeDayIndex = pos.day;
+            saveCursor();
+        }
+
         function initApp() {
+            migrateLegacySchedule();
+
+            // Lock in the program start the first time (defaults to the upcoming Monday)
+            if (!localStorage.getItem('app_program_start')) {
+                localStorage.setItem('app_program_start', toISO(defaultProgramStart()));
+            }
+            // New calendar day -> open on today; same-day reloads keep your last position
+            const todayKey = toISO(new Date());
+            if (localStorage.getItem('app_last_open_date') !== todayKey) {
+                jumpToToday();
+                localStorage.setItem('app_last_open_date', todayKey);
+            }
+
+            document.getElementById('btn-workout').classList.toggle('active', currentView === 'workout');
+            document.getElementById('btn-diet').classList.toggle('active', currentView === 'diet');
+            document.getElementById('start-date').value = toISO(getProgramStart());
+
             renderWeekSlider();
             renderDayTabs();
             renderContent();
@@ -519,6 +652,26 @@
             }, { passive: true });
         }
 
+        function setProgramStart(value) {
+            if (!value) return;
+            const monday = mondayOf(parseISO(value));
+            localStorage.setItem('app_program_start', toISO(monday));
+            document.getElementById('start-date').value = toISO(monday);
+            jumpToToday();
+            renderWeekSlider();
+            renderDayTabs();
+            renderContent();
+            updateProgressBars();
+        }
+
+        function goToToday() {
+            jumpToToday();
+            renderWeekSlider();
+            renderDayTabs();
+            renderContent();
+            updateProgressBars();
+        }
+
         function switchView(view) {
             currentView = view;
             localStorage.setItem('app_current_view', view);
@@ -530,15 +683,19 @@
         function renderWeekSlider() {
             const slider = document.getElementById('week-slider');
             slider.innerHTML = '';
-            for (let i = 1; i <= 12; i++) {
+            const todayWeek = positionForDate(new Date());
+            const today = startOfDay(new Date());
+            const inProgram = today >= getProgramStart();
+            for (let i = 1; i <= TOTAL_WEEKS; i++) {
                 const chip = document.createElement('div');
-                chip.className = `week-chip ${i === currentWeek ? 'active' : ''}`;
+                const isNow = inProgram && todayWeek.week === i && getDayDate(i, 0) <= today && today <= getDayDate(i, 6);
+                chip.className = `week-chip ${i === currentWeek ? 'active' : ''} ${isNow ? 'now' : ''}`;
                 chip.innerText = `Wk ${i}`;
+                chip.title = fmtRange(i);
                 chip.onclick = () => {
                     currentWeek = i;
                     activeDayIndex = 0;
-                    localStorage.setItem('app_current_week', currentWeek);
-                    localStorage.setItem('app_active_day_index', 0);
+                    saveCursor();
                     updatePhaseHeader();
                     renderWeekSlider();
                     renderDayTabs();
@@ -555,7 +712,7 @@
             if (currentWeek > 4 && currentWeek <= 8) phase = "Phase 2: Progressive Overload (Wk 5-8)";
             if (currentWeek > 8) phase = "Phase 3: Peak Power & Stamina (Wk 9-12)";
             document.getElementById('phase-title').innerText = phase;
-            document.getElementById('week-label').innerText = `Week ${currentWeek}`;
+            document.getElementById('week-label').innerText = `Week ${currentWeek} · ${fmtRange(currentWeek)}`;
             document.getElementById('active-week-title').innerText = `Week ${currentWeek} Progress`;
         }
 
@@ -563,18 +720,22 @@
             const tabsContainer = document.getElementById('day-tabs');
             tabsContainer.innerHTML = '';
             const seqDays = getWeekSequence(currentWeek);
+            const today = startOfDay(new Date());
 
             seqDays.forEach((dayName, idx) => {
+                const date = getDayDate(currentWeek, idx);
+                const isToday = sameDay(date, today);
                 const tab = document.createElement('div');
-                tab.className = `day-tab ${idx === activeDayIndex ? 'active' : ''}`;
-                let label = `${dayName} ${idx === 0 ? '(Day 1)' : ''}`;
+                tab.className = `day-tab ${idx === activeDayIndex ? 'active' : ''} ${isToday ? 'today' : ''}`;
+                let label = `${dayName.slice(0, 3)} ${fmtShort(date)}`;
+                if (isToday) label += " • Today";
                 if (dayName === "Saturday" || dayName === "Sunday") {
                     label += " 💤";
                 }
                 tab.innerText = label;
                 tab.onclick = () => {
                     activeDayIndex = idx;
-                    localStorage.setItem('app_active_day_index', idx);
+                    saveCursor();
                     renderDayTabs();
                     renderContent();
                 };
@@ -582,21 +743,37 @@
             });
         }
 
+        function weekHasProgress(weekNum) {
+            const seqDays = getWeekSequence(weekNum);
+            for (let dIdx = 0; dIdx < seqDays.length; dIdx++) {
+                const day = seqDays[dIdx];
+                for (let e = 0; e < workoutSchedulesByDay[day].exercises.length; e++) {
+                    if (localStorage.getItem(`w${weekNum}-d${dIdx}-ex${e}`) === 'true') return true;
+                }
+                for (let m = 0; m < dietSchedulesByDay[day].length; m++) {
+                    if (localStorage.getItem(`w${weekNum}-diet-${dIdx}-${m}`) === 'true') return true;
+                }
+            }
+            return false;
+        }
+
         function renderContent() {
             const container = document.getElementById('main-content');
             const seqDays = getWeekSequence(currentWeek);
             const actualDayName = seqDays[activeDayIndex];
+            const dayDate = getDayDate(currentWeek, activeDayIndex);
+            const dateText = `${fmtShort(dayDate)}`;
 
-            let weekStarted = !!localStorage.getItem(`w${currentWeek}-start-anchor`);
+            const weekStarted = weekHasProgress(currentWeek);
 
             if (currentView === 'workout') {
                 const dayPlan = workoutSchedulesByDay[actualDayName];
-                let headerBanner = !weekStarted ? 
-                    `<div style="background: rgba(0, 102, 255, 0.08); border: 1px solid rgba(0, 102, 255, 0.2); padding: 11px 15px; border-radius: 12px; margin-bottom: 14px; font-size: 0.85em; color: #0052cc;">🚀 <strong>Let's Get Started!</strong> Checking your first box sets <strong>${actualDayName}</strong> as Day 1 for Week ${currentWeek}. (Sat & Sun remain rest days).</div>` : '';
+                let headerBanner = !weekStarted ?
+                    `<div style="background: rgba(0, 102, 255, 0.08); border: 1px solid rgba(0, 102, 255, 0.2); padding: 11px 15px; border-radius: 12px; margin-bottom: 14px; font-size: 0.85em; color: #0052cc;">🚀 <strong>Let's Get Started!</strong> Week ${currentWeek} runs <strong>${fmtRange(currentWeek)}</strong> (Mon–Fri training, Sat & Sun rest days). Check a box to begin.</div>` : '';
 
                 let html = `
                     ${headerBanner}
-                    <div class="card-header-title">🏋️ ${actualDayName}: ${dayPlan.title}</div>
+                    <div class="card-header-title">🏋️ ${actualDayName}, ${dateText}: ${dayPlan.title}</div>
                     <div class="card-header-desc">🔥 <strong>Guidance / Warmup:</strong> ${dayPlan.warmup}</div>
                     <table>
                         <thead>
@@ -632,12 +809,12 @@
                 container.innerHTML = html;
             } else {
                 const meals = dietSchedulesByDay[actualDayName];
-                let headerBanner = !weekStarted ? 
-                    `<div style="background: rgba(230, 126, 34, 0.08); border: 1px solid rgba(230, 126, 34, 0.25); padding: 11px 15px; border-radius: 12px; margin-bottom: 14px; font-size: 0.85em; color: #d35400;">🚀 <strong>Let's Get Started!</strong> Checking your first meal sets <strong>${actualDayName}</strong> as Day 1 for Week ${currentWeek}.</div>` : '';
+                let headerBanner = !weekStarted ?
+                    `<div style="background: rgba(230, 126, 34, 0.08); border: 1px solid rgba(230, 126, 34, 0.25); padding: 11px 15px; border-radius: 12px; margin-bottom: 14px; font-size: 0.85em; color: #d35400;">🚀 <strong>Let's Get Started!</strong> Week ${currentWeek} runs <strong>${fmtRange(currentWeek)}</strong>. Check a meal to begin.</div>` : '';
 
                 let html = `
                     ${headerBanner}
-                    <div class="card-header-title">🥗 ${actualDayName} Diet Plan (~160g Protein)</div>
+                    <div class="card-header-title">🥗 ${actualDayName}, ${dateText} Diet Plan (~160g Protein)</div>
                     <div class="card-header-desc">Optimized around 8:00 AM – 10:00 AM workout timing. Budget-friendly natural veg & non-veg options.</div>
                     <div style="display:flex; flex-direction:column; gap:12px;">
                 `;
@@ -666,12 +843,6 @@
         }
 
         function handleCheck(actualDayName, type, dayIdx, itemIdx, checked) {
-            if (checked && !localStorage.getItem(`w${currentWeek}-start-anchor`)) {
-                const actualDayIdx = standardOrder.indexOf(actualDayName);
-                const computedAnchor = standardOrder[(actualDayIdx - dayIdx + 7) % 7];
-                localStorage.setItem(`w${currentWeek}-start-anchor`, computedAnchor);
-            }
-
             const key = type === 'ex' ? `w${currentWeek}-d${dayIdx}-ex${itemIdx}` : `w${currentWeek}-diet-${dayIdx}-${itemIdx}`;
             localStorage.setItem(key, checked);
 
@@ -695,7 +866,6 @@
         function updateProgressBars() {
             let totalItems = 0;
             let checkedItems = 0;
-            let weekStarted = !!localStorage.getItem(`w${currentWeek}-start-anchor`);
 
             const seqDays = getWeekSequence(currentWeek);
 
@@ -717,15 +887,15 @@
             document.getElementById('progress-percent').innerText = `${percent}%`;
             document.getElementById('progress-fill').style.width = `${percent}%`;
 
-            if (!weekStarted) {
-                document.getElementById('streak-text').innerText = "Let's Get Started! Check your first box to anchor Week " + currentWeek + ".";
+            if (checkedItems === 0) {
+                document.getElementById('streak-text').innerText = "Let's Get Started! Check your first box to begin Week " + currentWeek + ".";
             } else {
                 document.getElementById('streak-text').innerText = `Week ${currentWeek} in progress! Keep going.`;
             }
 
             let overallTotal = 0;
             let overallChecked = 0;
-            for (let w = 1; w <= 12; w++) {
+            for (let w = 1; w <= TOTAL_WEEKS; w++) {
                 const wSeq = getWeekSequence(w);
                 wSeq.forEach((_, dIdx) => {
                     const actualDay = wSeq[dIdx];
@@ -747,19 +917,17 @@
         }
 
         function resetCurrentWeek() {
-            if (confirm(`Are you sure you want to reset all checkboxes and start anchor for Week ${currentWeek}?`)) {
-                localStorage.removeItem(`w${currentWeek}-start-anchor`);
-                const seqDays = getWeekSequence(currentWeek);
-                seqDays.forEach((_, dIdx) => {
+            if (confirm(`Are you sure you want to reset all checkboxes for Week ${currentWeek}?`)) {
+                for (let dIdx = 0; dIdx < 7; dIdx++) {
                     for (let e = 0; e < 5; e++) {
                         localStorage.removeItem(`w${currentWeek}-d${dIdx}-ex${e}`);
                     }
                     for (let m = 0; m < 5; m++) {
                         localStorage.removeItem(`w${currentWeek}-diet-${dIdx}-${m}`);
                     }
-                });
+                }
                 activeDayIndex = 0;
-                localStorage.setItem('app_active_day_index', 0);
+                saveCursor();
                 renderDayTabs();
                 renderContent();
                 updateProgressBars();
