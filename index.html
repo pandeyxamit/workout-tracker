@@ -2,501 +2,251 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <title>Progressive Workout & Diet Tracker</title>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Today">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="theme-color" content="#f1f3f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e1116" media="(prefers-color-scheme: dark)">
+    <title>Workout & Diet Tracker</title>
+    <meta name="claude:search" content="A minimal daily fitness and meal tracker. The Today view lists your workout and meals in time order, highlights what is next, and lets you tick items off. Also has full workout and diet views, a 12-week calendar schedule and progress tracking. Similar to a habit tracker or daily planner.">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEUklEQVR42u3dMY7bVhQFUFlQHSBNYiBNGq0hq3HrHaQOUnsHabMar0FNmgDJLlIYMILxWCbFL/Ld988t7QGGo3d0/6dISW+++/6Hk8hrOXsIBA6BQ+AQOAQOgUPgEDgEDoFDBA6BQ+AQOAQOgUPgEDgEDoFDBA6BQ+AQOAQOgUPgEDgEDoFDBA6BQ+AQOAQOgUPgEDgEDoFD5s1l5j/+7U8/v/iXd+8/fvljH377EY4ZNSzJr7//O6eVCxBbrPSGcsFiO5SuRC5MDOySZkouWCiS5jgOZ9GSyJmMZ681mgOLhhVyJkOFfC1vQr/jbYiMf/7+a7fpJvZHHo6NLBaCeBKULCJhOB6WsdHEQCVBPpJwPCBjuIkhSlJ8xOBYK2MHFluIRPg4kzEka4cdcQoT0ByrZOzPYsvUi/fHmYwDK6R4fzS5tlKBxQsfDV4+L90cC2ujlIy1FVLZ0JkMPsJwNJDRwEfwhbf6MiJOScJwLKmNFBnLfRQsjzMZfDRcVmQuHF1rI7Q8wpojV0bi5rQQjpTb/p6dOuWR1BzptRFXHmcy+KiOw5pScGWpguPd+4+vfjZGRG3cbreW5VHiZp8vnyh//vFLCo7PMq7X69h6OBxQ0T3H/SKp2Rm32+2BCrHn2EQkayu63Ef9lcXL5+MdtKmQ43GE3k73zfFv93H4I1O9OWp275LBL9mfuvt8ltVkrQzLisChNtrVxvE47u+5qi3Jz5Bx/288dk+qOXQGHGTAIXCoDTh2nzEZM+L4NOO1PmaWMQuOFxfWyYDjqzNudtcFHIP3GUOuqfaujeY47g/4zv+S0RzHkgG/+jNkNMfx8K6TjEI4nnTZadX8jt2fVr702HZZecCH2phoQzq8P6aS0f9UduA4Z5MRgGP73S5DhvokGcXvvD8exw57rtAnvbdDBqwvEy4oMThGde9jM36ejPrv5prrZp+1k562Mwrh2HNxXT7vY2VUuPM+oznGNnCFPoh4h3AVHDs/Ub7pQ20k7TmGP9XujP/ZMlI+WCBpQ/okH/+ncL1eyaiI45Au/exjBxZZa0reqWz6F6dlHX8tHKHfSzJQRqn3jnvHm+Tg6FoecbVRtDn6+UiUkb2spPjI3SQVxdHgG3tXHWHNjxWs2xwNfETLqL6sRPtIl3E6nS49Tro+TaLIA53+Sl3MhnTVvCtMZdUxFP8E4xLftzJ86oc86BEH2fBUdu3juH+F9JMR0xwPj3yHGdQ8qulwbKmE4fOocyRwDFsyNs7m2N8Ox367ij1fR8likY0j6+WERBmn6AtvKY94qIzs5qhfIbks4puj+AzSZTRpjmoV0oBFQxyHE2nDoi2O/ZU0MzEFjh2IdGUxC47hUHqDmBfHY1bm0QCHLI13vAkcAofAIXAIHAKHwCFwCBwChwgcAofAIXAIHAKHwCFwCBwChwgcAofAIXAIHAKHwCFwCBwChwgcAofAIXAIHAKHwCFwCBzSP/8BppTVVZpW2yMAAAAASUVORK5CYII=">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
     <style>
         :root {
-            --bg-base: #f4f6fb;
-            --bg-gradient: linear-gradient(135deg, #eef2f9 0%, #f7f9fc 50%, #e8eef8 100%);
-            --bg-card: rgba(255, 255, 255, 0.78);
-            --bg-card-solid: #ffffff;
-            --accent-blue: #0066ff;
-            --accent-purple: #8e44ad;
-            --accent-green: #2ecc71;
-            --accent-orange: #e67e22;
-            --text-main: #1c2536;
-            --text-secondary: #64748b;
-            --border-color: rgba(203, 213, 225, 0.6);
-            --shadow-subtle: 0 10px 30px -5px rgba(0, 0, 0, 0.05), 0 4px 12px -2px rgba(0, 0, 0, 0.03);
-            --shadow-card: 0 8px 25px rgba(148, 163, 184, 0.15);
+            --bg: #f1f3f6;
+            --surface: #ffffff;
+            --ink: #12161c;
+            --muted: #667080;
+            --hair: #dde1e8;
+            --soft: #e7eaf0;
+            --accent: #3446f0;
+            --accent-ink: #ffffff;
+            --danger: #c2392b;
+            color-scheme: light dark;
         }
-
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e1116;
+                --surface: #161a21;
+                --ink: #e9ecf1;
+                --muted: #8a93a1;
+                --hair: #262c36;
+                --soft: #1b2028;
+                --accent: #8392ff;
+                --accent-ink: #0e1116;
+                --danger: #ff7d6e;
+            }
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        html { background: var(--bg); }
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            margin: 0;
-            padding: 16px;
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
-            min-height: 100vh;
+            margin: 0 auto;
+            max-width: 560px;
+            padding: calc(env(safe-area-inset-top, 0px) + 22px) 20px calc(env(safe-area-inset-bottom, 0px) + 48px);
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "Geist", -apple-system, "SF Pro Text", system-ui, "Segoe UI", Roboto, sans-serif;
+            font-size: 15px;
+            line-height: 1.45;
+            font-feature-settings: "tnum" 1;
             -webkit-font-smoothing: antialiased;
         }
+        button { font: inherit; color: inherit; cursor: pointer; }
 
-        header {
-            text-align: center;
-            margin-bottom: 16px;
+        /* Header */
+        .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        h1 { margin: 0; font-size: 36px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; }
+        .sub { margin-top: 6px; color: var(--muted); font-size: 14px; }
+        .icon-btn {
+            background: none; border: 1px solid var(--hair); color: var(--muted);
+            width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; flex: none;
         }
+        .icon-btn:active { background: var(--soft); }
+        .icon-btn svg { width: 17px; height: 17px; }
 
-        .header-top-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 4px;
-        }
+        /* Segmented control */
+        .seg { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--soft); border-radius: 12px; padding: 3px; margin: 22px 0 14px; }
+        .seg button { border: 0; background: none; padding: 8px 0; border-radius: 9px; font-weight: 500; color: var(--muted); }
+        .seg button.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
 
-        h1 {
-            font-size: 1.4em;
-            font-weight: 800;
-            margin: 0;
-            background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.02em;
-            flex: 1;
-            text-align: center;
-        }
+        /* Day strip */
+        .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 26px; }
+        .day { border: 0; background: none; padding: 7px 0 9px; border-radius: 12px; display: grid; justify-items: center; gap: 2px; position: relative; }
+        .day small { font-size: 11px; color: var(--muted); }
+        .day b { font-size: 16px; font-weight: 500; }
+        .day.rest b, .day.rest small { opacity: 0.6; }
+        .day.on { background: var(--ink); }
+        .day.on small, .day.on b { color: var(--bg); opacity: 1; }
+        .day.today::after { content: ""; position: absolute; bottom: 3px; width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+        .day.on.today::after { background: var(--bg); }
 
-        .sync-btn {
-            background: rgba(0, 102, 255, 0.1);
-            border: 1px solid rgba(0, 102, 255, 0.25);
-            color: var(--accent-blue);
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 0.78em;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .sync-btn:active { background: rgba(0, 102, 255, 0.25); }
+        /* Hero */
+        .hero-label { color: var(--muted); font-size: 14px; }
+        .hero-title { font-size: 28px; line-height: 1.14; font-weight: 600; letter-spacing: -0.025em; margin: 6px 0 4px; text-wrap: balance; }
+        .hero-meta { color: var(--muted); font-size: 14px; }
+        .hero.live .hero-label { color: var(--accent); font-weight: 500; }
 
-        .subtitle {
-            font-size: 0.8em;
-            color: var(--text-secondary);
-            font-weight: 500;
-            margin-bottom: 12px;
-        }
+        .daybar { display: flex; align-items: center; gap: 12px; margin: 22px 0 6px; color: var(--muted); font-size: 13px; }
+        .bar { flex: 1; height: 3px; background: var(--hair); border-radius: 3px; overflow: hidden; }
+        .bar i { display: block; height: 100%; background: var(--accent); border-radius: 3px; transition: width .3s ease; }
 
-        .view-switcher {
-            display: flex;
-            background: rgba(226, 232, 240, 0.7);
-            backdrop-filter: blur(12px);
-            border-radius: 14px;
-            padding: 4px;
-            margin-bottom: 16px;
-            border: 1px solid var(--border-color);
-            box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
-        }
+        /* Timeline */
+        .tl { margin-top: 10px; }
+        .tl-row { display: grid; grid-template-columns: 54px 24px 1fr; column-gap: 10px; position: relative; padding: 11px 0; }
+        .tl-row::before { content: ""; position: absolute; left: calc(54px + 10px + 11.5px); top: 0; bottom: 0; width: 1px; background: var(--hair); }
+        .tl-row:first-child::before { top: 24px; }
+        .tl-row:last-child::before { bottom: auto; height: 24px; }
+        .tl-time { text-align: right; font-size: 13px; color: var(--muted); padding-top: 2px; white-space: nowrap; }
+        .tl-time span { font-size: 10.5px; margin-left: 2px; }
+        .tl-mark { position: relative; z-index: 1; display: flex; justify-content: center; padding-top: 1px; }
+        .tl-head { display: block; width: 100%; text-align: left; border: 0; background: none; padding: 0; }
+        .tl-title { font-weight: 500; font-size: 15.5px; line-height: 1.3; }
+        .tl-label { color: var(--muted); font-size: 12.5px; margin-top: 1px; }
+        .tl-row.done .tl-title { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--hair); }
+        .tl-row.focus .tl-title { font-weight: 600; }
+        .detail { margin-top: 10px; color: var(--muted); font-size: 14px; }
+        .detail p { margin: 0 0 6px; }
+        .macros { font-size: 12.5px; color: var(--accent); }
 
-        .view-btn {
-            flex: 1;
-            padding: 11px;
-            border: none;
-            background: transparent;
-            color: var(--text-secondary);
-            font-weight: 600;
-            font-size: 0.88em;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        }
+        .now-row { padding: 2px 0; }
+        .now-row .tl-time { color: var(--accent); font-weight: 500; }
+        .now-row .tl-mark::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); margin-top: 6px; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent); }
+        .now-row .tl-body { align-self: center; height: 1px; background: color-mix(in srgb, var(--accent) 45%, transparent); margin-top: 8px; }
 
-        .view-btn.active {
-            background: var(--bg-card-solid);
-            color: var(--accent-blue);
-            box-shadow: 0 4px 14px rgba(0, 102, 255, 0.15);
-        }
+        /* Check circles */
+        .chk { appearance: none; -webkit-appearance: none; margin: 0; flex: none; width: 23px; height: 23px; border-radius: 50%; border: 1.5px solid color-mix(in srgb, var(--muted) 55%, transparent); background: var(--bg); position: relative; cursor: pointer; transition: background .15s ease, border-color .15s ease; }
+        .chk:checked { background: var(--accent); border-color: var(--accent); }
+        .chk::after, .ring.full::after { content: ""; position: absolute; inset: 0; background: var(--accent-ink); opacity: 0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 8.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 12.5l3.2 3.2L17 8.8' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+        .chk:checked::after, .ring.full::after { opacity: 1; }
+        .chk:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .ring { --p: 0; width: 23px; height: 23px; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p) * 360deg), var(--hair) 0); position: relative; border: 0; padding: 0; }
+        .ring:not(.full)::before { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--bg); }
+        .ring.full { background: var(--accent); }
 
-        .week-container {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 14px;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow-subtle);
-        }
+        /* Lists (workout & diet views, expanded workout) */
+        .ex { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; cursor: pointer; }
+        .ex .chk { margin-top: 1px; }
+        .ex b { display: block; font-weight: 500; font-size: 15px; color: var(--ink); }
+        .ex small { display: block; font-size: 12.5px; color: var(--muted); }
+        .ex.done b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--hair); }
+        .list { border-top: 1px solid var(--hair); }
+        .list .ex, .list .meal { border-bottom: 1px solid var(--hair); padding: 14px 0; }
+        .view-title { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 4px; }
+        .view-note { color: var(--muted); font-size: 14px; margin: 0 0 16px; }
+        .meal { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+        .meal .t { font-size: 12.5px; color: var(--muted); }
+        .meal b { display: block; font-weight: 500; }
+        .meal p { margin: 2px 0 0; font-size: 14px; color: var(--muted); }
+        .meal.done b { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--hair); }
 
-        .week-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.85em;
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
+        /* Weigh-in */
+        .wt { display: flex; align-items: center; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+        .wt-input { font: inherit; font-size: 20px; font-weight: 500; width: 104px; color: var(--ink); background: var(--soft); border: 0; border-radius: 10px; padding: 8px 12px; font-feature-settings: "tnum" 1; }
+        .wt-input::placeholder { color: var(--muted); font-weight: 400; }
+        .wt-card { border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); padding: 14px 0; margin-bottom: 18px; }
+        .wt-card b { font-weight: 500; display: block; }
+        .wt-card small { color: var(--muted); font-size: 12.5px; display: block; margin-bottom: 8px; }
 
-        .week-slider-wrapper {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            padding-bottom: 4px;
-            scrollbar-width: none;
-        }
-        .week-slider-wrapper::-webkit-scrollbar { display: none; }
+        /* Stats */
+        .section-gap { margin-top: 30px; }
+        .chart { width: 100%; height: auto; display: block; margin: 6px 0 14px; overflow: visible; }
+        .chart text { fill: var(--muted); font-size: 10px; font-family: inherit; }
+        .chart .grid { stroke: var(--hair); stroke-width: 1; }
+        .chart .target { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; }
+        .chart .raw { fill: none; stroke: var(--muted); stroke-width: 1; opacity: .55; }
+        .chart .dot { fill: var(--muted); opacity: .7; }
+        .chart .avg { fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+        .chart .last { fill: var(--accent); }
+        .chart .barbg { fill: var(--soft); }
+        .chart .bar-on { fill: var(--accent); }
+        .chart .bar-off { fill: color-mix(in srgb, var(--muted) 45%, transparent); }
+        .tiles { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--hair); }
+        .tile { padding: 14px 0; border-bottom: 1px solid var(--hair); }
+        .tile:nth-child(odd) { padding-right: 14px; border-right: 1px solid var(--hair); }
+        .tile:nth-child(even) { padding-left: 16px; }
+        .tile b { display: block; font-size: 26px; line-height: 1.1; font-weight: 600; letter-spacing: -0.025em; }
+        .tile b span { font-size: 14px; font-weight: 400; color: var(--muted); letter-spacing: 0; margin-left: 3px; }
+        .tile small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+        .empty { color: var(--muted); font-size: 14px; padding: 18px 0 6px; }
 
-        .week-chip {
-            padding: 7px 14px;
-            border-radius: 10px;
-            background: rgba(241, 245, 249, 0.8);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.82em;
-            font-weight: 600;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
+        /* Program panel */
+        details.panel { margin-top: 34px; border-top: 1px solid var(--hair); }
+        details.panel summary { list-style: none; cursor: pointer; padding: 16px 0; display: flex; justify-content: space-between; font-weight: 500; }
+        details.panel summary::-webkit-details-marker { display: none; }
+        details.panel summary::after { content: "+"; color: var(--muted); font-weight: 400; font-size: 18px; line-height: 1; }
+        details.panel[open] summary::after { content: "–"; }
+        .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; color: var(--muted); font-size: 14px; }
+        .row .val { color: var(--ink); font-weight: 500; }
+        .prog { margin-bottom: 16px; }
+        .prog .head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 7px; color: var(--muted); }
+        .prog .head b { color: var(--ink); font-weight: 500; }
+        .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 14px; scrollbar-width: none; }
+        .chips::-webkit-scrollbar { display: none; }
+        .chip { border: 1px solid var(--hair); background: none; color: var(--muted); border-radius: 999px; padding: 6px 13px; font-size: 13px; white-space: nowrap; }
+        .chip.on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+        .chip.now:not(.on) { border-color: var(--accent); color: var(--accent); }
+        input[type="date"], input[type="time"] { font: inherit; font-size: 14px; color: var(--ink); background: var(--soft); border: 0; border-radius: 9px; padding: 7px 10px; }
+        .btn { border: 1px solid var(--hair); background: none; border-radius: 10px; padding: 9px 14px; font-size: 14px; }
+        .btn:active { background: var(--soft); }
+        .btn.danger { color: var(--danger); width: 100%; margin-top: 6px; }
+        .ghost { color: var(--accent); border: 0; background: none; padding: 0; font-size: 14px; }
 
-        .week-chip.active {
-            background: linear-gradient(135deg, #8e44ad, #a855f7);
-            color: white;
-            border-color: transparent;
-            box-shadow: 0 4px 12px rgba(142, 68, 173, 0.25);
-        }
-
-        .day-tabs {
-            display: flex;
-            gap: 8px;
-            overflow-x: auto;
-            margin-bottom: 16px;
-            padding-bottom: 4px;
-            scrollbar-width: none;
-        }
-        .day-tabs::-webkit-scrollbar { display: none; }
-
-        .day-tab {
-            padding: 9px 16px;
-            border-radius: 12px;
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.85em;
-            font-weight: 600;
-            white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
-        }
-
-        .day-tab.active {
-            background: var(--accent-blue);
-            color: #ffffff;
-            border-color: var(--accent-blue);
-            box-shadow: 0 4px 14px rgba(0, 102, 255, 0.3);
-        }
-
-        .progress-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(20px);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 14px 16px;
-            margin-bottom: 16px;
-            box-shadow: var(--shadow-subtle);
-        }
-
-        .progress-info {
-            display: flex;
-            justify-content: space-between;
-            font-size: 0.82em;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--text-main);
-        }
-
-        .progress-bar-bg {
-            background: rgba(226, 232, 240, 0.8);
-            border-radius: 8px;
-            height: 9px;
-            width: 100%;
-            overflow: hidden;
-            margin-bottom: 10px;
-        }
-
-        .progress-bar-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-blue), #22c55e);
-            width: 0%;
-            border-radius: 8px;
-            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .overall-progress-fill {
-            background: linear-gradient(90deg, #8e44ad, var(--accent-orange));
-        }
-
-        .progress-subtext {
-            font-size: 0.78em;
-            color: var(--text-secondary);
-            text-align: right;
-            font-weight: 500;
-        }
-
-        .content-card {
-            background: var(--bg-card);
-            backdrop-filter: blur(25px);
-            border: 1px solid var(--border-color);
-            border-radius: 20px;
-            padding: 18px;
-            margin-bottom: 20px;
-            box-shadow: var(--shadow-card);
-            animation: fadeIn 0.3s ease;
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .card-header-title {
-            font-size: 1.15em;
-            font-weight: 800;
-            color: var(--text-main);
-            margin-bottom: 4px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .card-header-desc {
-            font-size: 0.84em;
-            color: var(--text-secondary);
-            margin-bottom: 16px;
-            line-height: 1.4;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        th, td {
-            padding: 11px 8px;
-            text-align: left;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-            font-size: 0.86em;
-        }
-
-        th {
-            color: var(--text-secondary);
-            font-weight: 700;
-            font-size: 0.75em;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .checkbox-cell {
-            text-align: center;
-            width: 44px;
-        }
-
-        input[type="checkbox"] {
-            appearance: none;
-            -webkit-appearance: none;
-            width: 22px;
-            height: 22px;
-            border: 2px solid #cbd5e1;
-            border-radius: 7px;
-            background: #ffffff;
-            cursor: pointer;
-            position: relative;
-            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-        }
-
-        input[type="checkbox"]:checked {
-            background: var(--accent-green);
-            border-color: var(--accent-green);
-            transform: scale(1.1);
-            box-shadow: 0 3px 10px rgba(46, 204, 113, 0.35);
-        }
-
-        input[type="checkbox"]:checked::after {
-            content: '';
-            position: absolute;
-            left: 6px;
-            top: 2px;
-            width: 5px;
-            height: 10px;
-            border: solid white;
-            border-width: 0 2.5px 2.5px 0;
-            transform: rotate(45deg);
-        }
-
-        tr.completed-row td {
-            color: #94a3b8;
-            text-decoration: line-through;
-            opacity: 0.75;
-        }
-
-        .meal-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            padding: 14px 0;
-            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-        }
-        .meal-item:last-child { border-bottom: none; }
-
-        .meal-time {
-            font-size: 0.75em;
-            font-weight: 800;
-            color: var(--accent-orange);
-            text-transform: uppercase;
-            margin-bottom: 3px;
-            letter-spacing: 0.4px;
-        }
-
-        .meal-name {
-            font-size: 0.92em;
-            font-weight: 700;
-            color: var(--text-main);
-            margin-bottom: 3px;
-        }
-
-        .meal-desc {
-            font-size: 0.82em;
-            color: var(--text-secondary);
-            line-height: 1.35;
-        }
-
-        .meal-macros {
-            font-size: 0.76em;
-            color: #16a34a;
-            margin-top: 5px;
-            font-weight: 600;
-        }
-
-        .reset-btn {
-            display: block;
-            width: 100%;
-            padding: 13px;
-            background: rgba(239, 68, 68, 0.08);
-            color: #dc2626;
-            border: 1px solid rgba(239, 68, 68, 0.2);
-            border-radius: 14px;
-            font-size: 0.88em;
-            font-weight: 700;
-            cursor: pointer;
-            margin-top: 12px;
-            transition: all 0.2s;
-        }
-        .reset-btn:active { background: rgba(239, 68, 68, 0.18); }
-
-        #toast {
-            position: fixed;
-            bottom: 30px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(20px);
-            color: white;
-            padding: 11px 22px;
-            border-radius: 25px;
-            font-size: 0.85em;
-            font-weight: 600;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-            z-index: 1000;
-            pointer-events: none;
-        }
-        #toast.show { transform: translateX(-50%) translateY(0); }
-
-        .start-row {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 0.78em;
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 10px;
-        }
-        .start-row input[type="date"] {
-            flex: 1;
-            min-width: 0;
-            padding: 5px 8px;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            background: rgba(241, 245, 249, 0.8);
-            color: var(--text-main);
-            font-size: 1em;
-            font-family: inherit;
-        }
-        .today-btn {
-            background: rgba(142, 68, 173, 0.1);
-            border: 1px solid rgba(142, 68, 173, 0.25);
-            color: var(--accent-purple);
-            padding: 5px 12px;
-            border-radius: 8px;
-            font-size: 1em;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .today-btn:active { background: rgba(142, 68, 173, 0.25); }
-        .week-chip.now { border-color: var(--accent-purple); box-shadow: inset 0 0 0 1px var(--accent-purple); }
-        .day-tab.today { border-color: var(--accent-orange); }
+        #toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 22px); transform: translate(-50%, 16px); background: var(--ink); color: var(--bg); padding: 9px 16px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
+        #toast.show { opacity: 1; transform: translate(-50%, 0); }
+        @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
     </style>
 </head>
 <body>
 
-    <header>
-        <div class="header-top-row">
-            <div style="width: 60px;"></div>
-            <h1>Fitness & Diet</h1>
-            <button class="sync-btn" onclick="forceSync()">Sync 🔄</button>
+    <div class="top">
+        <div>
+            <h1 id="h-day">Today</h1>
+            <div class="sub" id="h-sub"></div>
         </div>
-        <div class="subtitle" id="main-subtitle">Morning Schedule (8:00 AM – 10:00 AM) • ~75 kg Maintenance</div>
-    </header>
-
-    <div class="view-switcher">
-        <button class="view-btn active" id="btn-workout" onclick="switchView('workout')">🏋️ Workout Plan</button>
-        <button class="view-btn" id="btn-diet" onclick="switchView('diet')">🥗 Diet Plan (~160g Protein)</button>
+        <button class="icon-btn" onclick="forceSync()" aria-label="Sync">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5"/><path d="M4 4v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.3 4.6l1.7-2.1"/><path d="M20 20v-4.5h-4.5"/></svg>
+        </button>
     </div>
 
-    <div class="week-container">
-        <div class="week-header">
-            <span id="phase-title">Phase 1: Foundation & Mobility (Weeks 1-4)</span>
-            <span id="week-label">Week 1</span>
-        </div>
-        <div class="start-row">
-            <label for="start-date">Week 1 starts</label>
-            <input type="date" id="start-date" onchange="setProgramStart(this.value)">
-            <button class="today-btn" onclick="goToToday()">Today</button>
-        </div>
-        <div class="week-slider-wrapper" id="week-slider"></div>
+    <div class="seg" role="tablist">
+        <button id="seg-today" onclick="switchView('today')">Today</button>
+        <button id="seg-workout" onclick="switchView('workout')">Workout</button>
+        <button id="seg-diet" onclick="switchView('diet')">Diet</button>
+        <button id="seg-stats" onclick="switchView('stats')">Stats</button>
     </div>
 
-    <div class="day-tabs" id="day-tabs"></div>
+    <div class="days" id="days"></div>
 
-    <div class="progress-card">
-        <div class="progress-info">
-            <span id="active-week-title">Week 1 Progress</span>
-            <span id="progress-percent">0%</span>
-        </div>
-        <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progress-fill"></div>
-        </div>
-        <div class="progress-info" style="margin-top: 10px;">
-            <span>Overall 12-Week Journey</span>
-            <span id="overall-percent">0%</span>
-        </div>
-        <div class="progress-bar-bg">
-            <div class="progress-bar-fill overall-progress-fill" id="overall-fill"></div>
-        </div>
-        <div class="progress-subtext" id="streak-text">Let's Get Started! Check your first box to begin.</div>
-    </div>
+    <main id="main"></main>
 
-    <div class="content-card" id="main-content"></div>
+    <details class="panel" id="panel">
+        <summary>Program</summary>
+        <div class="prog">
+            <div class="head"><span id="week-title">Week 1</span><b id="progress-percent">0%</b></div>
+            <div class="bar"><i id="progress-fill" style="width:0%"></i></div>
+        </div>
+        <div class="prog">
+            <div class="head"><span>All 12 weeks</span><b id="overall-percent">0%</b></div>
+            <div class="bar"><i id="overall-fill" style="width:0%"></i></div>
+        </div>
+        <div class="row"><span id="phase-title">Phase 1</span><span class="val" id="week-label">Week 1</span></div>
+        <div class="chips" id="chips"></div>
+        <div class="row"><label for="start-date">Week 1 starts</label><input type="date" id="start-date" onchange="setProgramStart(this.value)"></div>
+        <div class="row"><label for="wtime">Workout time</label><input type="time" id="wtime" onchange="setWorkoutTime(this.value)"></div>
+        <div class="row"><label for="target">Target weight (kg)</label><input type="number" id="target" class="wt-input" style="width:84px;font-size:15px;padding:7px 10px" inputmode="decimal" step="0.1" onchange="setTarget(this.value)"></div>
+        <div class="row"><span>Jump to the current day</span><button class="ghost" onclick="goToToday()">Go to today</button></div>
+        <button class="btn danger" id="reset-btn" onclick="resetCurrentWeek()">Reset this week</button>
+    </details>
 
-    <button class="reset-btn" onclick="resetCurrentWeek()">Reset Current Week Progress</button>
-
-    <div id="toast">🎉 Great job completing this item!</div>
+    <div id="toast">Done</div>
 
     <script>
         const workoutSchedulesByDay = {
@@ -518,51 +268,35 @@
             Saturday: [{ time: "8:00 AM (Rest Day Fuel)", name: "Light Morning Fuel", desc: "1 Apple + Warm Water", macros: "Calories: ~90 kcal | Protein: 1g" }, { time: "10:30 AM (Rest Day)", name: "Recovery Breakfast", desc: "Oats Porridge with Milk, Banana, and Chia Seeds", macros: "Calories: ~450 kcal | Protein: 18g" }, { time: "1:30 PM (Rest Day Lunch)", name: "Balanced Weekend Lunch", desc: "120g Lean Chicken or Paneer + Rice + Raita", macros: "Calories: ~580 kcal | Protein: 38g" }, { time: "5:00 PM (Rest Day Snack)", name: "Makhana (Fox Nuts)", desc: "1 large bowl Roasted Makhana in 1 tsp Ghee", macros: "Calories: ~150 kcal | Protein: 4g" }, { time: "8:30 PM (Rest Day Dinner)", name: "Light Saturday Meal", desc: "2 Chapatis + Dal Fry + Salad", macros: "Calories: ~420 kcal | Protein: 16g" }],
             Sunday: [{ time: "9:00 AM (Rest Day Breakfast)", name: "Relaxed Sunday Breakfast", desc: "3 Whole Egg Omelette + 2 Toasts + Glass of Milk", macros: "Calories: ~510 kcal | Protein: 28g" }, { time: "1:30 PM (Rest Day Lunch)", name: "Family Meal (Balanced)", desc: "Home-cooked Chicken Curry or Paneer Makhani (moderate oil) + Rice + Salad", macros: "Calories: ~650 kcal | Protein: 40g" }, { time: "5:00 PM (Rest Day Snack)", name: "Fruit & Yogurt Bowl", desc: "1 cup Greek Yogurt or Thick Curd + Diced Apple/Banana", macros: "Calories: ~200 kcal | Protein: 12g" }, { time: "8:30 PM (Rest Day Dinner)", name: "Light Sunday Dinner", desc: "2 Chapatis + Green Sabzi + Warm Turmeric Milk", macros: "Calories: ~410 kcal | Protein: 18g" }]
         };
+        // Storage with in-memory fallback (private browsing or blocked storage)
+        const storage = (() => {
+            try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return localStorage; }
+            catch (e) {
+                const mem = {};
+                return { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+            }
+        })();
 
         const standardOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
         const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const MONTHS_FULL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         const TOTAL_WEEKS = 12;
 
-        // ---------- Date helpers (schedule is calendar-based: every week runs Mon-Sun) ----------
-        function toISO(d) {
-            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        }
-        function parseISO(s) {
-            const [y, m, d] = s.split('-').map(Number);
-            return new Date(y, m - 1, d);
-        }
-        function startOfDay(d) {
-            return new Date(d.getFullYear(), d.getMonth(), d.getDate());
-        }
-        function mondayOf(d) {
-            const x = startOfDay(d);
-            x.setDate(x.getDate() - ((x.getDay() + 6) % 7));
-            return x;
-        }
+        // ---------- Dates (calendar schedule: every week runs Mon-Sun) ----------
+        function toISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+        function parseISO(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
+        function startOfDay(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+        function mondayOf(d) { const x = startOfDay(d); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
         function defaultProgramStart() {
             const t = startOfDay(new Date());
-            if (t.getDay() === 0) { t.setDate(t.getDate() + 1); return t; } // Sunday -> next Monday
+            if (t.getDay() === 0) { t.setDate(t.getDate() + 1); return t; }
             return mondayOf(t);
         }
-        function getProgramStart() {
-            const s = localStorage.getItem('app_program_start');
-            return s ? mondayOf(parseISO(s)) : defaultProgramStart();
-        }
-        function getDayDate(weekNum, dayIdx) {
-            const d = getProgramStart();
-            d.setDate(d.getDate() + (weekNum - 1) * 7 + dayIdx);
-            return d;
-        }
-        function fmtShort(d) {
-            return `${d.getDate()} ${MONTHS[d.getMonth()]}`;
-        }
-        function fmtRange(weekNum) {
-            return `${fmtShort(getDayDate(weekNum, 0))} – ${fmtShort(getDayDate(weekNum, 6))}`;
-        }
-        function sameDay(a, b) {
-            return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
-        }
-        // Where does a given date fall in the 12-week program?
+        function getProgramStart() { const s = storage.getItem('app_program_start'); return s ? mondayOf(parseISO(s)) : defaultProgramStart(); }
+        function getDayDate(w, i) { const d = getProgramStart(); d.setDate(d.getDate() + (w - 1) * 7 + i); return d; }
+        function fmtShort(d) { return `${d.getDate()} ${MONTHS[d.getMonth()]}`; }
+        function fmtRange(w) { return `${fmtShort(getDayDate(w, 0))} – ${fmtShort(getDayDate(w, 6))}`; }
+        function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
         function positionForDate(date) {
             const diff = Math.round((startOfDay(date) - getProgramStart()) / 86400000);
             if (diff < 0) return { week: 1, day: 0 };
@@ -570,379 +304,554 @@
             if (w >= TOTAL_WEEKS) return { week: TOTAL_WEEKS, day: 6 };
             return { week: w + 1, day: diff % 7 };
         }
-        function getWeekSequence() {
-            return standardOrder.slice();
-        }
 
-        // One-time migration: old versions anchored each week to the day of the first checkbox.
-        // Re-key saved progress so it lands on the correct Monday-Sunday slot.
+        // ---------- Time helpers ----------
+        function parseMealTime(t) {
+            const m = t.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+            if (!m) return null;
+            let h = (+m[1]) % 12;
+            if (m[3].toUpperCase() === 'PM') h += 12;
+            return h * 60 + (+m[2]);
+        }
+        function mealLabel(t) { const m = t.match(/\(([^)]+)\)/); return m ? m[1] : 'Meal'; }
+        function clockParts(min) {
+            let h = Math.floor(min / 60); const mm = min % 60;
+            const ap = h >= 12 ? 'PM' : 'AM'; h = h % 12 || 12;
+            return { t: `${h}:${String(mm).padStart(2, '0')}`, ap };
+        }
+        function fmtClock(min) { const c = clockParts(min); return `${c.t} ${c.ap}`; }
+        function fmtIn(diff) {
+            const h = Math.floor(diff / 60), m = diff % 60;
+            return h > 0 ? `in ${h}h${m ? ' ' + m + 'm' : ''}` : `in ${m}m`;
+        }
+        function getWorkoutMinutes() {
+            const v = storage.getItem('app_workout_time') || '08:00';
+            const [h, m] = v.split(':').map(Number);
+            return h * 60 + m;
+        }
+        function nowMinutes() { const n = new Date(); return n.getHours() * 60 + n.getMinutes(); }
+
+        // One-time migration: old versions anchored each week to the day of the first tick
         function migrateLegacySchedule() {
-            if (localStorage.getItem('app_schedule_v2')) return;
+            if (storage.getItem('app_schedule_v2')) return;
             for (let w = 1; w <= TOTAL_WEEKS; w++) {
-                const anchor = localStorage.getItem(`w${w}-start-anchor`);
+                const anchor = storage.getItem(`w${w}-start-anchor`);
                 if (!anchor) continue;
                 const a = standardOrder.indexOf(anchor);
                 if (a < 0) continue;
                 const moves = [];
-                for (let oldIdx = 0; oldIdx < 7; oldIdx++) {
-                    const newIdx = (a + oldIdx) % 7;
-                    for (let e = 0; e < 5; e++) moves.push([`w${w}-d${oldIdx}-ex${e}`, `w${w}-d${newIdx}-ex${e}`]);
-                    for (let m = 0; m < 5; m++) moves.push([`w${w}-diet-${oldIdx}-${m}`, `w${w}-diet-${newIdx}-${m}`]);
+                for (let o = 0; o < 7; o++) {
+                    const n = (a + o) % 7;
+                    for (let e = 0; e < 5; e++) moves.push([`w${w}-d${o}-ex${e}`, `w${w}-d${n}-ex${e}`]);
+                    for (let m = 0; m < 5; m++) moves.push([`w${w}-diet-${o}-${m}`, `w${w}-diet-${n}-${m}`]);
                 }
-                const values = moves.map(([o, n]) => [n, localStorage.getItem(o)]);
-                moves.forEach(([o]) => localStorage.removeItem(o));
-                values.forEach(([n, v]) => { if (v !== null) localStorage.setItem(n, v); });
-                localStorage.removeItem(`w${w}-start-anchor`);
+                const values = moves.map(([o, n]) => [n, storage.getItem(o)]);
+                moves.forEach(([o]) => storage.removeItem(o));
+                values.forEach(([n, v]) => { if (v !== null) storage.setItem(n, v); });
+                storage.removeItem(`w${w}-start-anchor`);
             }
-            localStorage.setItem('app_schedule_v2', '1');
-            localStorage.removeItem('app_current_week');
-            localStorage.removeItem('app_active_day_index');
+            storage.setItem('app_schedule_v2', '1');
+            storage.removeItem('app_current_week');
+            storage.removeItem('app_active_day_index');
         }
 
-        let currentView = localStorage.getItem('app_current_view') || 'workout';
-        let currentWeek = parseInt(localStorage.getItem('app_current_week')) || 1;
-        let activeDayIndex = parseInt(localStorage.getItem('app_active_day_index')) || 0;
+        // ---------- State ----------
+        let currentView = storage.getItem('app_view_v3') || 'today';
+        let currentWeek = parseInt(storage.getItem('app_current_week')) || 1;
+        let activeDayIndex = parseInt(storage.getItem('app_active_day_index')) || 0;
+        let expandedKey; // undefined = default (focused item), null = none
+        let resetArmed = false, resetTimer = null;
 
-        function saveCursor() {
-            localStorage.setItem('app_current_week', currentWeek);
-            localStorage.setItem('app_active_day_index', activeDayIndex);
-        }
+        function saveCursor() { storage.setItem('app_current_week', currentWeek); storage.setItem('app_active_day_index', activeDayIndex); }
+        function jumpToToday() { const p = positionForDate(new Date()); currentWeek = p.week; activeDayIndex = p.day; expandedKey = undefined; saveCursor(); }
+        function isChecked(key) { return storage.getItem(key) === 'true'; }
+        function selectedDayName() { return standardOrder[activeDayIndex]; }
+        function isRestDay(name) { return name === 'Saturday' || name === 'Sunday'; }
+        function mealKey(w, d, i) { return `w${w}-diet-${d}-${i}`; }
+        function exKey(w, d, i) { return `w${w}-d${d}-ex${i}`; }
 
-        function jumpToToday() {
-            const pos = positionForDate(new Date());
-            currentWeek = pos.week;
-            activeDayIndex = pos.day;
-            saveCursor();
-        }
-
+        // ---------- Init ----------
         function initApp() {
             migrateLegacySchedule();
-
-            // Lock in the program start the first time (defaults to the upcoming Monday)
-            if (!localStorage.getItem('app_program_start')) {
-                localStorage.setItem('app_program_start', toISO(defaultProgramStart()));
-            }
-            // New calendar day -> open on today; same-day reloads keep your last position
+            if (!storage.getItem('app_program_start')) storage.setItem('app_program_start', toISO(defaultProgramStart()));
             const todayKey = toISO(new Date());
-            if (localStorage.getItem('app_last_open_date') !== todayKey) {
+            if (storage.getItem('app_last_open_date') !== todayKey) {
                 jumpToToday();
-                localStorage.setItem('app_last_open_date', todayKey);
+                storage.setItem('app_last_open_date', todayKey);
             }
-
-            document.getElementById('btn-workout').classList.toggle('active', currentView === 'workout');
-            document.getElementById('btn-diet').classList.toggle('active', currentView === 'diet');
             document.getElementById('start-date').value = toISO(getProgramStart());
+            document.getElementById('wtime').value = storage.getItem('app_workout_time') || '08:00';
+            document.getElementById('target').value = getTarget();
+            renderAll();
 
-            renderWeekSlider();
-            renderDayTabs();
-            renderContent();
-            updateProgressBars();
+            const savedScroll = storage.getItem('app_scroll_y');
+            if (savedScroll) setTimeout(() => window.scrollTo({ top: parseInt(savedScroll), behavior: 'instant' }), 50);
+            window.addEventListener('scroll', () => storage.setItem('app_scroll_y', window.scrollY), { passive: true });
 
-            // Restore Context & Scroll Position
-            const savedScroll = localStorage.getItem('app_scroll_y');
-            if (savedScroll) {
-                setTimeout(() => {
-                    window.scrollTo({ top: parseInt(savedScroll), behavior: 'instant' });
-                }, 50);
+            // Keep "now" fresh while the app is open
+            setInterval(() => {
+                const a = document.activeElement;
+                if (currentView === 'today' && !(a && a.tagName === 'INPUT')) renderMain();
+            }, 60000);
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
+        }
+
+        function renderAll() {
+            renderHeader();
+            renderDays();
+            renderMain();
+            renderPanel();
+        }
+
+        // ---------- Header & navigation ----------
+        function renderHeader() {
+            const d = getDayDate(currentWeek, activeDayIndex);
+            const isToday = sameDay(d, new Date());
+            const stats = currentView === 'stats';
+            document.getElementById('h-day').textContent = stats ? 'Stats' : (isToday ? 'Today' : selectedDayName());
+            document.getElementById('h-sub').textContent = stats
+                ? 'Weight, consistency and trends'
+                : `${isToday ? selectedDayName() + ', ' : ''}${d.getDate()} ${MONTHS_FULL[d.getMonth()]} · Week ${currentWeek} of ${TOTAL_WEEKS}`;
+            document.getElementById('days').style.display = stats ? 'none' : '';
+            ['today', 'workout', 'diet', 'stats'].forEach(v => document.getElementById('seg-' + v).classList.toggle('on', v === currentView));
+        }
+
+        function renderDays() {
+            const today = new Date();
+            const el = document.getElementById('days');
+            el.innerHTML = standardOrder.map((name, i) => {
+                const d = getDayDate(currentWeek, i);
+                const cls = ['day', i === activeDayIndex ? 'on' : '', sameDay(d, today) ? 'today' : '', isRestDay(name) ? 'rest' : ''].join(' ');
+                return `<button class="${cls}" onclick="selectDay(${i})" aria-label="${name} ${fmtShort(d)}"><small>${name[0]}</small><b>${d.getDate()}</b></button>`;
+            }).join('');
+        }
+
+        function selectDay(i) { activeDayIndex = i; expandedKey = undefined; saveCursor(); renderAll(); }
+        function switchView(v) { currentView = v; storage.setItem('app_view_v3', v); renderHeader(); renderMain(); }
+
+        // ---------- Today view ----------
+        function buildItems(week, dayIdx) {
+            const day = standardOrder[dayIdx];
+            const plan = workoutSchedulesByDay[day];
+            const items = dietSchedulesByDay[day].map((m, i) => ({
+                kind: 'meal', key: mealKey(week, dayIdx, i), min: parseMealTime(m.time) ?? 1439,
+                label: mealLabel(m.time), title: m.name, meal: m
+            }));
+            const iso = toISO(getDayDate(week, dayIdx));
+            const wv = weightFor(iso);
+            items.push({
+                kind: 'weight', key: 'weight', iso, min: Math.max(0, getWorkoutMinutes() - 30),
+                label: 'Before workout', title: wv === null ? 'Morning weigh-in' : `Weigh-in · ${wv} kg`
+            });
+            items.push({
+                kind: 'workout', key: 'workout', min: getWorkoutMinutes(),
+                label: isRestDay(day) ? 'Recovery' : 'Workout', title: plan.title, plan,
+                exKeys: plan.exercises.map((_, i) => exKey(week, dayIdx, i))
+            });
+            items.sort((a, b) => a.min - b.min);
+            return items;
+        }
+        function itemProgress(it) {
+            if (it.kind === 'meal') return isChecked(it.key) ? 1 : 0;
+            if (it.kind === 'weight') return weightFor(it.iso) !== null ? 1 : 0;
+            const n = it.exKeys.filter(isChecked).length;
+            return it.exKeys.length ? n / it.exKeys.length : 0;
+        }
+        function itemDone(it) { return itemProgress(it) === 1; }
+
+        function pickFocus(items, nowMin) {
+            const open = items.filter(it => !itemDone(it));
+            if (!open.length) return { item: null, state: 'complete' };
+            const upcoming = open.find(it => it.min >= nowMin - 45);
+            if (upcoming) {
+                const diff = upcoming.min - nowMin;
+                return diff <= 15 ? { item: upcoming, state: 'now' } : { item: upcoming, state: 'next', diff };
             }
+            return { item: open[0], state: 'open' };
+        }
 
-            // Continuously save scroll position
-            window.addEventListener('scroll', () => {
-                localStorage.setItem('app_scroll_y', window.scrollY);
-            }, { passive: true });
+        function dayCounts(week, dayIdx) {
+            const day = standardOrder[dayIdx];
+            const exN = workoutSchedulesByDay[day].exercises.length;
+            const mealN = dietSchedulesByDay[day].length;
+            let done = 0;
+            for (let i = 0; i < exN; i++) if (isChecked(exKey(week, dayIdx, i))) done++;
+            for (let i = 0; i < mealN; i++) if (isChecked(mealKey(week, dayIdx, i))) done++;
+            return { done, total: exN + mealN };
+        }
+
+        function exerciseRows(plan) {
+            return plan.exercises.map((ex, i) => {
+                const key = exKey(currentWeek, activeDayIndex, i);
+                const on = isChecked(key);
+                const spec = ex.sets > 1 ? `${ex.sets} × ${ex.reps}` : ex.reps;
+                const rest = ex.rest && ex.rest !== '-' ? ` · rest ${ex.rest}` : '';
+                return `<label class="ex ${on ? 'done' : ''}"><input type="checkbox" class="chk" ${on ? 'checked' : ''} onchange="toggleKey('${key}', this.checked)"><span><b>${ex.name}</b><small>${spec} · ${ex.eq}${rest}</small></span></label>`;
+            }).join('');
+        }
+
+        function renderToday() {
+            const date = getDayDate(currentWeek, activeDayIndex);
+            const isToday = sameDay(date, new Date());
+            const items = buildItems(currentWeek, activeDayIndex);
+            const nowMin = nowMinutes();
+            const counts = dayCounts(currentWeek, activeDayIndex);
+            counts.total += 1;
+            if (weightFor(toISO(date)) !== null) counts.done += 1;
+            const pct = counts.total ? Math.round(counts.done / counts.total * 100) : 0;
+
+            // Hero
+            let heroLabel, heroTitle, heroMeta, live = false, focusItem = null;
+            if (isToday) {
+                const f = pickFocus(items, nowMin);
+                focusItem = f.item;
+                if (f.state === 'complete') {
+                    heroLabel = 'All done'; heroTitle = 'Everything for today is checked off'; heroMeta = 'See you tomorrow.';
+                } else {
+                    heroLabel = f.state === 'now' ? 'Now' : f.state === 'next' ? `Up next · ${fmtIn(f.diff)}` : 'Still open';
+                    live = f.state === 'now';
+                    heroTitle = f.item.title;
+                    heroMeta = `${f.item.label} · ${fmtClock(f.item.min)}`;
+                }
+            } else {
+                const past = date < startOfDay(new Date());
+                heroLabel = past ? 'Earlier' : 'Coming up';
+                heroTitle = workoutSchedulesByDay[selectedDayName()].title;
+                heroMeta = `${counts.done} of ${counts.total} done`;
+            }
+            const defaultKey = focusItem ? focusItem.key : null;
+            const openKey = expandedKey === undefined ? defaultKey : expandedKey;
+
+            // Timeline rows (with a live "now" marker)
+            let rows = '';
+            let nowPlaced = !isToday;
+            const nowRow = `<div class="tl-row now-row"><div class="tl-time">${fmtClock(nowMin)}</div><div class="tl-mark"></div><div class="tl-body"></div></div>`;
+            items.forEach(it => {
+                if (!nowPlaced && it.min > nowMin) { rows += nowRow; nowPlaced = true; }
+                const done = itemDone(it);
+                const c = clockParts(it.min);
+                const open = openKey === it.key;
+                const focus = focusItem && focusItem.key === it.key;
+                let mark, detail = '';
+                if (it.kind === 'meal') {
+                    mark = `<input type="checkbox" class="chk" ${done ? 'checked' : ''} onchange="toggleKey('${it.key}', this.checked)" aria-label="Mark ${it.label} done">`;
+                    if (open) detail = `<div class="detail"><p>${it.meal.desc}</p><div class="macros">${it.meal.macros}</div></div>`;
+                } else if (it.kind === 'weight') {
+                    mark = `<span class="ring ${done ? 'full' : ''}" style="--p:0"></span>`;
+                    if (open) detail = `<div class="detail"><p>Step on the scale before you train. The same time each day gives the cleanest trend.</p>${weightForm(it.iso)}</div>`;
+                } else {
+                    mark = `<span class="ring ${done ? 'full' : ''}" style="--p:${itemProgress(it)}"></span>`;
+                    if (open) detail = `<div class="detail"><p>${it.plan.warmup}</p></div>${exerciseRows(it.plan)}`;
+                }
+                rows += `<div class="tl-row ${done ? 'done' : ''} ${focus ? 'focus' : ''}">
+                    <div class="tl-time">${c.t}<span>${c.ap}</span></div>
+                    <div class="tl-mark">${mark}</div>
+                    <div class="tl-body"><button class="tl-head" onclick="toggleOpen('${it.key}')" aria-expanded="${open}"><div class="tl-title">${it.title}</div><div class="tl-label">${it.label}</div></button>${detail}</div>
+                </div>`;
+            });
+            if (!nowPlaced) rows += nowRow;
+
+            return `
+                <section class="hero ${live ? 'live' : ''}">
+                    <div class="hero-label">${heroLabel}</div>
+                    <div class="hero-title">${heroTitle}</div>
+                    <div class="hero-meta">${heroMeta}</div>
+                </section>
+                <div class="daybar"><span>${counts.done} of ${counts.total} done</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+                <div class="tl">${rows}</div>`;
+        }
+
+        function toggleOpen(key) {
+            const date = getDayDate(currentWeek, activeDayIndex);
+            const items = buildItems(currentWeek, activeDayIndex);
+            const f = sameDay(date, new Date()) ? pickFocus(items, nowMinutes()).item : null;
+            const current = expandedKey === undefined ? (f ? f.key : null) : expandedKey;
+            expandedKey = current === key ? null : key;
+            renderMain();
+        }
+
+        // ---------- Workout & diet views ----------
+        function renderWorkout() {
+            const plan = workoutSchedulesByDay[selectedDayName()];
+            const iso = selectedISO();
+            const wv = weightFor(iso);
+            return `<div class="wt-card"><b>Weigh-in</b><small>${wv !== null ? wv + ' kg logged for this day' : 'Log it before you start'}</small>${weightForm(iso)}</div>
+                <h2 class="view-title">${plan.title}</h2>
+                <p class="view-note">Warm-up: ${plan.warmup}</p>
+                <div class="list">${exerciseRows(plan)}</div>`;
+        }
+        function renderDiet() {
+            const meals = dietSchedulesByDay[selectedDayName()];
+            return `<h2 class="view-title">Meals</h2>
+                <p class="view-note">Built around a ${fmtClock(getWorkoutMinutes())} workout. Tap a meal to mark it eaten.</p>
+                <div class="list">${meals.map((m, i) => {
+                    const key = mealKey(currentWeek, activeDayIndex, i);
+                    const on = isChecked(key);
+                    return `<label class="meal ${on ? 'done' : ''}"><input type="checkbox" class="chk" ${on ? 'checked' : ''} onchange="toggleKey('${key}', this.checked)"><span><span class="t">${m.time}</span><b>${m.name}</b><p>${m.desc}</p><span class="macros">${m.macros}</span></span></label>`;
+                }).join('')}</div>`;
+        }
+
+        function renderMain() {
+            const el = document.getElementById('main');
+            el.innerHTML = currentView === 'today' ? renderToday() : currentView === 'workout' ? renderWorkout() : currentView === 'diet' ? renderDiet() : renderStats();
+            updateProgress();
+        }
+
+
+        // ---------- Weight ----------
+        function getWeights() { try { return JSON.parse(storage.getItem('app_weights') || '{}'); } catch (e) { return {}; } }
+        function saveWeights(o) { storage.setItem('app_weights', JSON.stringify(o)); }
+        function getTarget() { const v = parseFloat(storage.getItem('app_target_weight')); return isFinite(v) ? v : 75; }
+        function setTarget(value) {
+            const v = parseFloat(String(value).replace(',', '.'));
+            if (isFinite(v) && v >= 20 && v <= 300) storage.setItem('app_target_weight', v);
+            document.getElementById('target').value = getTarget();
+            if (currentView === 'stats') renderMain();
+        }
+        function selectedISO() { return toISO(getDayDate(currentWeek, activeDayIndex)); }
+        function weightFor(iso) { const w = getWeights()[iso]; return typeof w === 'number' ? w : null; }
+        function weightForm(iso) {
+            const v = weightFor(iso);
+            return `<div class="wt"><input id="wt-input" class="wt-input" type="number" inputmode="decimal" step="0.1" min="20" max="300" placeholder="kg" value="${v === null ? '' : v}" aria-label="Weight in kg" onkeydown="if(event.key==='Enter'){submitWeight('${iso}')}"><button class="btn" onclick="submitWeight('${iso}')">${v === null ? 'Save' : 'Update'}</button>${v !== null ? `<button class="ghost" onclick="clearWeight('${iso}')">Clear</button>` : ''}</div>`;
+        }
+        function submitWeight(iso) {
+            const el = document.getElementById('wt-input');
+            const raw = String(el.value).trim().replace(',', '.');
+            const v = Math.round(parseFloat(raw) * 10) / 10;
+            if (!isFinite(v) || v < 20 || v > 300) { showToast('Enter your weight in kg'); return; }
+            const w = getWeights(); w[iso] = v; saveWeights(w);
+            showToast(`Saved ${v} kg`);
+            renderMain();
+        }
+        function clearWeight(iso) {
+            const w = getWeights(); delete w[iso]; saveWeights(w);
+            showToast('Weigh-in cleared');
+            renderMain();
+        }
+
+        // ---------- Stats ----------
+        function weightSeries() {
+            const w = getWeights();
+            return Object.keys(w).sort().map(k => ({ iso: k, date: parseISO(k), v: w[k] }));
+        }
+        function signed(n, digits = 1) {
+            const r = Math.round(n * 10 ** digits) / 10 ** digits;
+            return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r).toFixed(digits);
+        }
+        function weightChart(series, target) {
+            const W = 340, H = 156, pl = 34, pr = 8, pt = 10, pb = 22;
+            const vals = series.map(p => p.v).concat([target]);
+            let min = Math.min(...vals), max = Math.max(...vals);
+            const pad = Math.max(0.4, (max - min) * 0.18); min -= pad; max += pad;
+            const t0 = series[0].date.getTime(), t1 = series[series.length - 1].date.getTime();
+            const x = p => (series.length === 1 || t1 === t0) ? pl + (W - pl - pr) / 2 : pl + (p.date.getTime() - t0) / (t1 - t0) * (W - pl - pr);
+            const y = v => pt + (max - v) / (max - min) * (H - pt - pb);
+            const avg = series.map(p => {
+                const win = series.filter(q => q.date <= p.date && (p.date - q.date) / 86400000 <= 6);
+                return { x: x(p), y: y(win.reduce((s, q) => s + q.v, 0) / win.length) };
+            });
+            const line = pts => pts.map(q => `${q.x.toFixed(1)},${q.y.toFixed(1)}`).join(' ');
+            const raw = series.map(p => ({ x: x(p), y: y(p.v) }));
+            const last = avg[avg.length - 1];
+            return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Weight over time">
+                <line class="grid" x1="${pl}" x2="${W - pr}" y1="${y(max - pad)}" y2="${y(max - pad)}"/>
+                <line class="grid" x1="${pl}" x2="${W - pr}" y1="${y(min + pad)}" y2="${y(min + pad)}"/>
+                <text x="${pl - 6}" y="${y(max - pad) + 3}" text-anchor="end">${(max - pad).toFixed(1)}</text>
+                <text x="${pl - 6}" y="${y(min + pad) + 3}" text-anchor="end">${(min + pad).toFixed(1)}</text>
+                <line class="target" x1="${pl}" x2="${W - pr}" y1="${y(target)}" y2="${y(target)}"/>
+                <text x="${W - pr}" y="${y(target) - 4}" text-anchor="end">target ${target}</text>
+                ${raw.length > 1 ? `<polyline class="raw" points="${line(raw)}"/>` : ''}
+                ${raw.map(q => `<circle class="dot" cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="2"/>`).join('')}
+                ${avg.length > 1 ? `<polyline class="avg" points="${line(avg)}"/>` : ''}
+                <circle class="last" cx="${last.x.toFixed(1)}" cy="${last.y.toFixed(1)}" r="4"/>
+                <text x="${pl}" y="${H - 5}" text-anchor="start">${fmtShort(series[0].date)}</text>
+                <text x="${W - pr}" y="${H - 5}" text-anchor="end">${fmtShort(series[series.length - 1].date)}</text>
+            </svg>`;
+        }
+        function weeklyBars() {
+            const today = startOfDay(new Date());
+            const W = 340, H = 110, base = 92, top = 14, bw = 20;
+            const step = (W - 8) / TOTAL_WEEKS;
+            let out = '';
+            for (let w = 1; w <= TOTAL_WEEKS; w++) {
+                const cx = 4 + step * (w - 1) + step / 2;
+                const started = getDayDate(w, 0) <= today;
+                const c = weekCounts(w);
+                const pct = started && c.total ? c.done / c.total : 0;
+                const h = (base - top) * pct;
+                out += `<rect class="barbg" x="${cx - bw / 2}" y="${top}" width="${bw}" height="${base - top}" rx="4"/>`;
+                if (h > 0) out += `<rect class="${w === currentWeek ? 'bar-on' : 'bar-off'}" x="${cx - bw / 2}" y="${base - h}" width="${bw}" height="${h}" rx="4"/>`;
+                out += `<text x="${cx}" y="${H - 6}" text-anchor="middle">${w}</text>`;
+            }
+            return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Completion for each week">${out}</svg>`;
+        }
+        function computeTraining() {
+            const today = startOfDay(new Date());
+            let sched = 0, done = 0, mealsTotal = 0, mealsDone = 0;
+            const flags = [];
+            outer:
+            for (let w = 1; w <= TOTAL_WEEKS; w++) {
+                for (let d = 0; d < 7; d++) {
+                    const date = getDayDate(w, d);
+                    if (date > today) break outer;
+                    const name = standardOrder[d];
+                    const meals = dietSchedulesByDay[name].length;
+                    for (let i = 0; i < meals; i++) { mealsTotal++; if (isChecked(mealKey(w, d, i))) mealsDone++; }
+                    if (d < 5) {
+                        sched++;
+                        const n = workoutSchedulesByDay[name].exercises.length;
+                        let all = true;
+                        for (let i = 0; i < n; i++) if (!isChecked(exKey(w, d, i))) all = false;
+                        if (all) done++;
+                        flags.push({ done: all, isToday: sameDay(date, today) });
+                    }
+                }
+            }
+            let best = 0, run = 0;
+            flags.forEach(f => { if (f.done) { run++; best = Math.max(best, run); } else run = 0; });
+            const f2 = flags.slice();
+            if (f2.length && f2[f2.length - 1].isToday && !f2[f2.length - 1].done) f2.pop();
+            let streak = 0;
+            for (let i = f2.length - 1; i >= 0 && f2[i].done; i--) streak++;
+            return { sched, done, mealsTotal, mealsDone, streak, best };
+        }
+        function renderStats() {
+            const all = weightSeries();
+            const target = getTarget();
+            let weightHtml;
+            if (!all.length) {
+                weightHtml = `<p class="empty">No weigh-ins yet. Log one before your workout and your trend shows up here.</p><button class="ghost" onclick="switchView('today')">Log today's weight</button>`;
+            } else {
+                const series = all.slice(-30);
+                const latest = series[series.length - 1];
+                const win = series.filter(q => (latest.date - q.date) / 86400000 <= 6);
+                const avg7 = win.reduce((s, q) => s + q.v, 0) / win.length;
+                const change = latest.v - series[0].v;
+                const gap = latest.v - target;
+                weightHtml = `${weightChart(series, target)}
+                    <div class="tiles">
+                        <div class="tile"><b>${latest.v.toFixed(1)}<span>kg</span></b><small>Latest · ${fmtShort(latest.date)}</small></div>
+                        <div class="tile"><b>${avg7.toFixed(1)}<span>kg</span></b><small>7-day average</small></div>
+                        <div class="tile"><b>${series.length > 1 ? signed(change) : '–'}<span>${series.length > 1 ? 'kg' : ''}</span></b><small>${series.length > 1 ? 'Since ' + fmtShort(series[0].date) : 'Needs two weigh-ins'}</small></div>
+                        <div class="tile"><b>${Math.abs(gap) < 0.05 ? 'On target' : signed(gap) + '<span>kg</span>'}</b><small>vs ${target} kg target</small></div>
+                    </div>`;
+            }
+            const tr = computeTraining();
+            const mealPct = tr.mealsTotal ? Math.round(tr.mealsDone / tr.mealsTotal * 100) : 0;
+            const trainingHtml = tr.sched === 0
+                ? `<p class="empty">Your program starts on ${fmtShort(getProgramStart())}. Stats appear once it begins.</p>`
+                : `<div class="tiles">
+                        <div class="tile"><b>${tr.done}<span>of ${tr.sched}</span></b><small>Workouts completed</small></div>
+                        <div class="tile"><b>${tr.streak}<span>${tr.streak === 1 ? 'workout' : 'workouts'}</span></b><small>Current streak</small></div>
+                        <div class="tile"><b>${mealPct}<span>%</span></b><small>Meals logged</small></div>
+                        <div class="tile"><b>${tr.best}<span>${tr.best === 1 ? 'workout' : 'workouts'}</span></b><small>Best streak</small></div>
+                    </div>`;
+            return `<div style="padding-top:12px"></div><h2 class="view-title">Weight</h2>
+                <p class="view-note">Daily weigh-ins, with a 7-day average to smooth out the noise.</p>
+                ${weightHtml}
+                <h2 class="view-title section-gap">Training</h2>
+                <p class="view-note">Rest days don't break your streak.</p>
+                ${trainingHtml}
+                <h2 class="view-title section-gap">Weekly completion</h2>
+                <p class="view-note">Workouts and meals ticked off in each of the 12 weeks.</p>
+                ${weeklyBars()}`;
+        }
+
+        // ---------- Actions ----------
+        function toggleKey(key, checked) {
+            storage.setItem(key, checked);
+            if (checked) {
+                showToast('Done');
+                try { confetti({ particleCount: 24, spread: 55, origin: { y: 0.85 }, disableForReducedMotion: true }); } catch (e) {}
+            }
+            renderMain();
         }
 
         function setProgramStart(value) {
             if (!value) return;
             const monday = mondayOf(parseISO(value));
-            localStorage.setItem('app_program_start', toISO(monday));
+            storage.setItem('app_program_start', toISO(monday));
             document.getElementById('start-date').value = toISO(monday);
             jumpToToday();
-            renderWeekSlider();
-            renderDayTabs();
-            renderContent();
-            updateProgressBars();
+            renderAll();
         }
-
-        function goToToday() {
-            jumpToToday();
-            renderWeekSlider();
-            renderDayTabs();
-            renderContent();
-            updateProgressBars();
+        function setWorkoutTime(value) {
+            if (!value) return;
+            storage.setItem('app_workout_time', value);
+            renderMain();
         }
-
-        function switchView(view) {
-            currentView = view;
-            localStorage.setItem('app_current_view', view);
-            document.getElementById('btn-workout').classList.toggle('active', view === 'workout');
-            document.getElementById('btn-diet').classList.toggle('active', view === 'diet');
-            renderContent();
-        }
-
-        function renderWeekSlider() {
-            const slider = document.getElementById('week-slider');
-            slider.innerHTML = '';
-            const todayWeek = positionForDate(new Date());
-            const today = startOfDay(new Date());
-            const inProgram = today >= getProgramStart();
-            for (let i = 1; i <= TOTAL_WEEKS; i++) {
-                const chip = document.createElement('div');
-                const isNow = inProgram && todayWeek.week === i && getDayDate(i, 0) <= today && today <= getDayDate(i, 6);
-                chip.className = `week-chip ${i === currentWeek ? 'active' : ''} ${isNow ? 'now' : ''}`;
-                chip.innerText = `Wk ${i}`;
-                chip.title = fmtRange(i);
-                chip.onclick = () => {
-                    currentWeek = i;
-                    activeDayIndex = 0;
-                    saveCursor();
-                    updatePhaseHeader();
-                    renderWeekSlider();
-                    renderDayTabs();
-                    renderContent();
-                    updateProgressBars();
-                };
-                slider.appendChild(chip);
-            }
-            updatePhaseHeader();
-        }
-
-        function updatePhaseHeader() {
-            let phase = "Phase 1: Foundation & Mobility (Wk 1-4)";
-            if (currentWeek > 4 && currentWeek <= 8) phase = "Phase 2: Progressive Overload (Wk 5-8)";
-            if (currentWeek > 8) phase = "Phase 3: Peak Power & Stamina (Wk 9-12)";
-            document.getElementById('phase-title').innerText = phase;
-            document.getElementById('week-label').innerText = `Week ${currentWeek} · ${fmtRange(currentWeek)}`;
-            document.getElementById('active-week-title').innerText = `Week ${currentWeek} Progress`;
-        }
-
-        function renderDayTabs() {
-            const tabsContainer = document.getElementById('day-tabs');
-            tabsContainer.innerHTML = '';
-            const seqDays = getWeekSequence(currentWeek);
-            const today = startOfDay(new Date());
-
-            seqDays.forEach((dayName, idx) => {
-                const date = getDayDate(currentWeek, idx);
-                const isToday = sameDay(date, today);
-                const tab = document.createElement('div');
-                tab.className = `day-tab ${idx === activeDayIndex ? 'active' : ''} ${isToday ? 'today' : ''}`;
-                let label = `${dayName.slice(0, 3)} ${fmtShort(date)}`;
-                if (isToday) label += " • Today";
-                if (dayName === "Saturday" || dayName === "Sunday") {
-                    label += " 💤";
-                }
-                tab.innerText = label;
-                tab.onclick = () => {
-                    activeDayIndex = idx;
-                    saveCursor();
-                    renderDayTabs();
-                    renderContent();
-                };
-                tabsContainer.appendChild(tab);
-            });
-        }
-
-        function weekHasProgress(weekNum) {
-            const seqDays = getWeekSequence(weekNum);
-            for (let dIdx = 0; dIdx < seqDays.length; dIdx++) {
-                const day = seqDays[dIdx];
-                for (let e = 0; e < workoutSchedulesByDay[day].exercises.length; e++) {
-                    if (localStorage.getItem(`w${weekNum}-d${dIdx}-ex${e}`) === 'true') return true;
-                }
-                for (let m = 0; m < dietSchedulesByDay[day].length; m++) {
-                    if (localStorage.getItem(`w${weekNum}-diet-${dIdx}-${m}`) === 'true') return true;
-                }
-            }
-            return false;
-        }
-
-        function renderContent() {
-            const container = document.getElementById('main-content');
-            const seqDays = getWeekSequence(currentWeek);
-            const actualDayName = seqDays[activeDayIndex];
-            const dayDate = getDayDate(currentWeek, activeDayIndex);
-            const dateText = `${fmtShort(dayDate)}`;
-
-            const weekStarted = weekHasProgress(currentWeek);
-
-            if (currentView === 'workout') {
-                const dayPlan = workoutSchedulesByDay[actualDayName];
-                let headerBanner = !weekStarted ?
-                    `<div style="background: rgba(0, 102, 255, 0.08); border: 1px solid rgba(0, 102, 255, 0.2); padding: 11px 15px; border-radius: 12px; margin-bottom: 14px; font-size: 0.85em; color: #0052cc;">🚀 <strong>Let's Get Started!</strong> Week ${currentWeek} runs <strong>${fmtRange(currentWeek)}</strong> (Mon–Fri training, Sat & Sun rest days). Check a box to begin.</div>` : '';
-
-                let html = `
-                    ${headerBanner}
-                    <div class="card-header-title">🏋️ ${actualDayName}, ${dateText}: ${dayPlan.title}</div>
-                    <div class="card-header-desc">🔥 <strong>Guidance / Warmup:</strong> ${dayPlan.warmup}</div>
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Exercise & Equipment</th>
-                                <th>Sets</th>
-                                <th>Reps</th>
-                                <th class="checkbox-cell">Done</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                `;
-
-                dayPlan.exercises.forEach((ex, exIdx) => {
-                    const key = `w${currentWeek}-d${activeDayIndex}-ex${exIdx}`;
-                    const isChecked = localStorage.getItem(key) === 'true';
-                    html += `
-                        <tr class="${isChecked ? 'completed-row' : ''}" id="row-${key}">
-                            <td>
-                                <strong style="color:var(--text-main); font-size:0.95em;">${ex.name}</strong><br>
-                                <span style="font-size:0.77em; color:var(--accent-blue); font-weight:600;">⚙️ ${ex.eq}</span><br>
-                                <span style="font-size:0.77em; color:var(--text-secondary);">Rest: ${ex.rest}</span>
-                            </td>
-                            <td><strong>${ex.sets}</strong></td>
-                            <td><strong>${ex.reps}</strong></td>
-                            <td class="checkbox-cell">
-                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="handleCheck('${actualDayName}', 'ex', ${activeDayIndex}, ${exIdx}, this.checked)">
-                            </td>
-                        </tr>
-                    `;
-                });
-                html += `</tbody></table>`;
-                container.innerHTML = html;
-            } else {
-                const meals = dietSchedulesByDay[actualDayName];
-                let headerBanner = !weekStarted ?
-                    `<div style="background: rgba(230, 126, 34, 0.08); border: 1px solid rgba(230, 126, 34, 0.25); padding: 11px 15px; border-radius: 12px; margin-bottom: 14px; font-size: 0.85em; color: #d35400;">🚀 <strong>Let's Get Started!</strong> Week ${currentWeek} runs <strong>${fmtRange(currentWeek)}</strong>. Check a meal to begin.</div>` : '';
-
-                let html = `
-                    ${headerBanner}
-                    <div class="card-header-title">🥗 ${actualDayName}, ${dateText} Diet Plan (~160g Protein)</div>
-                    <div class="card-header-desc">Optimized around 8:00 AM – 10:00 AM workout timing. Budget-friendly natural veg & non-veg options.</div>
-                    <div style="display:flex; flex-direction:column; gap:12px;">
-                `;
-
-                meals.forEach((meal, mealIdx) => {
-                    const key = `w${currentWeek}-diet-${activeDayIndex}-${mealIdx}`;
-                    const isChecked = localStorage.getItem(key) === 'true';
-                    html += `
-                        <div class="meal-item" id="meal-row-${key}" style="opacity: ${isChecked ? 0.55 : 1};">
-                            <div style="padding-top:2px;">
-                                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="handleCheck('${actualDayName}', 'diet', ${activeDayIndex}, ${mealIdx}, this.checked)">
-                            </div>
-                            <div style="flex:1;">
-                                <div class="meal-time">${meal.time}</div>
-                                <div class="meal-name" style="${isChecked ? 'text-decoration: line-through; color: #94a3b8;' : ''}">${meal.name}</div>
-                                <div class="meal-desc">${meal.desc}</div>
-                                <div class="meal-macros">${meal.macros}</div>
-                            </div>
-                        </div>
-                    `;
-                });
-                html += `</div>`;
-                container.innerHTML = html;
-            }
-            updateProgressBars();
-        }
-
-        function handleCheck(actualDayName, type, dayIdx, itemIdx, checked) {
-            const key = type === 'ex' ? `w${currentWeek}-d${dayIdx}-ex${itemIdx}` : `w${currentWeek}-diet-${dayIdx}-${itemIdx}`;
-            localStorage.setItem(key, checked);
-
-            const row = document.getElementById(`row-${key}`) || document.getElementById(`meal-row-${key}`);
-            if (row) {
-                if (checked) {
-                    row.classList.add('completed-row');
-                    showToast();
-                    try {
-                        confetti({ particleCount: 30, spread: 60, origin: { y: 0.8 } });
-                    } catch (e) {}
-                } else {
-                    row.classList.remove('completed-row');
-                }
-            }
-            renderDayTabs();
-            updateProgressBars();
-            renderContent();
-        }
-
-        function updateProgressBars() {
-            let totalItems = 0;
-            let checkedItems = 0;
-
-            const seqDays = getWeekSequence(currentWeek);
-
-            seqDays.forEach((_, dIdx) => {
-                const actualDay = seqDays[dIdx];
-                const exCount = workoutSchedulesByDay[actualDay].exercises.length;
-                for (let e = 0; e < exCount; e++) {
-                    totalItems++;
-                    if (localStorage.getItem(`w${currentWeek}-d${dIdx}-ex${e}`) === 'true') checkedItems++;
-                }
-                const mealCount = dietSchedulesByDay[actualDay].length;
-                for (let m = 0; m < mealCount; m++) {
-                    totalItems++;
-                    if (localStorage.getItem(`w${currentWeek}-diet-${dIdx}-${m}`) === 'true') checkedItems++;
-                }
-            });
-
-            const percent = totalItems > 0 ? Math.round((checkedItems / totalItems) * 100) : 0;
-            document.getElementById('progress-percent').innerText = `${percent}%`;
-            document.getElementById('progress-fill').style.width = `${percent}%`;
-
-            if (checkedItems === 0) {
-                document.getElementById('streak-text').innerText = "Let's Get Started! Check your first box to begin Week " + currentWeek + ".";
-            } else {
-                document.getElementById('streak-text').innerText = `Week ${currentWeek} in progress! Keep going.`;
-            }
-
-            let overallTotal = 0;
-            let overallChecked = 0;
-            for (let w = 1; w <= TOTAL_WEEKS; w++) {
-                const wSeq = getWeekSequence(w);
-                wSeq.forEach((_, dIdx) => {
-                    const actualDay = wSeq[dIdx];
-                    const exCount = workoutSchedulesByDay[actualDay].exercises.length;
-                    for (let e = 0; e < exCount; e++) {
-                        overallTotal++;
-                        if (localStorage.getItem(`w${w}-d${dIdx}-ex${e}`) === 'true') overallChecked++;
-                    }
-                    const mealCount = dietSchedulesByDay[actualDay].length;
-                    for (let m = 0; m < mealCount; m++) {
-                        overallTotal++;
-                        if (localStorage.getItem(`w${w}-diet-${dIdx}-${m}`) === 'true') overallChecked++;
-                    }
-                });
-            }
-            const overallPercent = overallTotal > 0 ? Math.round((overallChecked / overallTotal) * 100) : 0;
-            document.getElementById('overall-percent').innerText = `${overallPercent}%`;
-            document.getElementById('overall-fill').style.width = `${overallPercent}%`;
-        }
+        function goToToday() { jumpToToday(); renderAll(); }
 
         function resetCurrentWeek() {
-            if (confirm(`Are you sure you want to reset all checkboxes for Week ${currentWeek}?`)) {
-                for (let dIdx = 0; dIdx < 7; dIdx++) {
-                    for (let e = 0; e < 5; e++) {
-                        localStorage.removeItem(`w${currentWeek}-d${dIdx}-ex${e}`);
-                    }
-                    for (let m = 0; m < 5; m++) {
-                        localStorage.removeItem(`w${currentWeek}-diet-${dIdx}-${m}`);
-                    }
-                }
-                activeDayIndex = 0;
-                saveCursor();
-                renderDayTabs();
-                renderContent();
-                updateProgressBars();
+            const btn = document.getElementById('reset-btn');
+            if (!resetArmed) {
+                resetArmed = true;
+                btn.textContent = `Tap again to reset week ${currentWeek}`;
+                resetTimer = setTimeout(() => { resetArmed = false; btn.textContent = 'Reset this week'; }, 4000);
+                return;
             }
+            clearTimeout(resetTimer);
+            resetArmed = false;
+            btn.textContent = 'Reset this week';
+            for (let d = 0; d < 7; d++) {
+                for (let e = 0; e < 5; e++) storage.removeItem(exKey(currentWeek, d, e));
+                for (let m = 0; m < 5; m++) storage.removeItem(mealKey(currentWeek, d, m));
+            }
+            expandedKey = undefined;
+            renderAll();
         }
 
         function forceSync() {
-            localStorage.setItem('app_scroll_y', window.scrollY);
+            storage.setItem('app_scroll_y', window.scrollY);
             window.location.reload(true);
         }
 
-        function showToast() {
+        function showToast(text) {
             const toast = document.getElementById('toast');
+            toast.textContent = text;
             toast.classList.add('show');
-            setTimeout(() => { toast.classList.remove('show'); }, 1500);
+            setTimeout(() => toast.classList.remove('show'), 1300);
+        }
+
+        // ---------- Program panel & progress ----------
+        function renderPanel() {
+            const todayPos = positionForDate(new Date());
+            const today = startOfDay(new Date());
+            const inProgram = today >= getProgramStart();
+            const chips = document.getElementById('chips');
+            chips.innerHTML = '';
+            for (let i = 1; i <= TOTAL_WEEKS; i++) {
+                const b = document.createElement('button');
+                const isNow = inProgram && todayPos.week === i && getDayDate(i, 0) <= today && today <= getDayDate(i, 6);
+                b.className = `chip ${i === currentWeek ? 'on' : ''} ${isNow ? 'now' : ''}`;
+                b.textContent = `Wk ${i}`;
+                b.title = fmtRange(i);
+                b.onclick = () => { currentWeek = i; activeDayIndex = 0; expandedKey = undefined; saveCursor(); renderAll(); };
+                chips.appendChild(b);
+            }
+            let phase = 'Phase 1 · Foundation & mobility';
+            if (currentWeek > 4 && currentWeek <= 8) phase = 'Phase 2 · Progressive overload';
+            if (currentWeek > 8) phase = 'Phase 3 · Peak power & stamina';
+            document.getElementById('phase-title').textContent = phase;
+            document.getElementById('week-label').textContent = fmtRange(currentWeek);
+            document.getElementById('week-title').textContent = `Week ${currentWeek}`;
+        }
+
+        function weekCounts(w) {
+            let total = 0, done = 0;
+            for (let d = 0; d < 7; d++) { const c = dayCounts(w, d); total += c.total; done += c.done; }
+            return { total, done };
+        }
+        function updateProgress() {
+            const wk = weekCounts(currentWeek);
+            const pct = wk.total ? Math.round(wk.done / wk.total * 100) : 0;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-fill').style.width = `${pct}%`;
+            let total = 0, done = 0;
+            for (let w = 1; w <= TOTAL_WEEKS; w++) { const c = weekCounts(w); total += c.total; done += c.done; }
+            const op = total ? Math.round(done / total * 100) : 0;
+            document.getElementById('overall-percent').textContent = `${op}%`;
+            document.getElementById('overall-fill').style.width = `${op}%`;
         }
 
         window.onload = initApp;
