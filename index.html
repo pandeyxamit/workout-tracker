@@ -177,6 +177,13 @@
         .tile small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 3px; }
         .empty { color: var(--muted); font-size: 14px; padding: 18px 0 6px; }
 
+        .paste { width: 100%; min-height: 110px; font: inherit; font-size: 12.5px; background: var(--soft); color: var(--ink); border: 0; border-radius: 10px; padding: 10px; margin: 2px 0 10px; resize: vertical; }
+        label.ghost { cursor: pointer; }
+        .sync-input { width: 100%; font: inherit; font-size: 14px; color: var(--ink); background: var(--soft); border: 0; border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+        .sync-input::placeholder { color: var(--muted); }
+        .note { color: var(--muted); font-size: 12.5px; margin: -6px 0 18px; }
+        .data-head { font-size: 12px; text-transform: none; color: var(--muted); margin: 22px 0 12px; font-weight: 500; letter-spacing: 0.01em; }
+
         /* Program panel */
         details.panel { margin-top: 34px; border-top: 1px solid var(--hair); }
         details.panel summary { list-style: none; cursor: pointer; padding: 16px 0; display: flex; justify-content: space-between; font-weight: 500; }
@@ -243,6 +250,19 @@
         <div class="row"><label for="wtime">Workout time</label><input type="time" id="wtime" onchange="setWorkoutTime(this.value)"></div>
         <div class="row"><label for="target">Target weight (kg)</label><input type="number" id="target" class="wt-input" style="width:84px;font-size:15px;padding:7px 10px" inputmode="decimal" step="0.1" onchange="setTarget(this.value)"></div>
         <div class="row"><span>Jump to the current day</span><button class="ghost" onclick="goToToday()">Go to today</button></div>
+        <div class="data-head">Backup & sync</div>
+        <div class="row"><span>Backup</span><span><button class="ghost" onclick="copyBackup()">Copy</button> &nbsp;·&nbsp; <button class="ghost" onclick="downloadBackup()">Download</button></span></div>
+        <div class="row"><span>Restore</span><span><button class="ghost" onclick="toggleRestore()">Paste</button> &nbsp;·&nbsp; <label class="ghost" for="restore-file">Choose file</label><input type="file" id="restore-file" hidden accept=".json,application/json" onchange="loadRestoreFile(this)"></span></div>
+        <div id="restore-box" hidden>
+            <textarea id="restore-text" class="paste" placeholder="Paste a backup here" spellcheck="false"></textarea>
+            <button class="btn" id="restore-btn" onclick="restoreFromText()">Restore backup</button>
+        </div>
+        <div class="row"><span>Notion sync</span><span class="val" id="sync-status">Not set up</span></div>
+        <input type="url" id="sync-url" class="sync-input" placeholder="Worker URL (https://…workers.dev)" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <input type="password" id="sync-key" class="sync-input" placeholder="Sync key" autocapitalize="off" autocorrect="off" spellcheck="false">
+        <div class="row"><span><button class="ghost" onclick="connectSync()">Save & connect</button> &nbsp;·&nbsp; <button class="ghost" onclick="syncNow()">Sync now</button></span><span><button class="ghost" onclick="pullFromNotion()">Pull</button> &nbsp;·&nbsp; <button class="ghost" onclick="disconnectSync()">Disconnect</button></span></div>
+        <div class="row"><span>No server? Copy a summary instead</span><button class="ghost" onclick="copyNotionSummary()">Copy</button></div>
+        <p class="note">Weights, workouts and meal counts go to your Notion Daily Log as you log them, and catch up when you open the app after midnight. Restoring a backup replaces the data on this device.</p>
         <button class="btn danger" id="reset-btn" onclick="resetCurrentWeek()">Reset this week</button>
     </details>
 
@@ -270,11 +290,23 @@
         };
         // Storage with in-memory fallback (private browsing or blocked storage)
         const storage = (() => {
-            try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); return localStorage; }
-            catch (e) {
-                const mem = {};
-                return { getItem: k => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = String(v); }, removeItem: k => { delete mem[k]; } };
+            let base = null;
+            try { localStorage.setItem('__t', '1'); localStorage.removeItem('__t'); base = localStorage; } catch (e) {}
+            if (base) {
+                return {
+                    getItem: k => base.getItem(k),
+                    setItem: (k, v) => base.setItem(k, v),
+                    removeItem: k => base.removeItem(k),
+                    keys: () => Array.from({ length: base.length }, (_, i) => base.key(i))
+                };
             }
+            const mem = {};
+            return {
+                getItem: k => (k in mem ? mem[k] : null),
+                setItem: (k, v) => { mem[k] = String(v); },
+                removeItem: k => { delete mem[k]; },
+                keys: () => Object.keys(mem)
+            };
         })();
 
         const standardOrder = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
@@ -374,15 +406,18 @@
         function initApp() {
             migrateLegacySchedule();
             if (!storage.getItem('app_program_start')) storage.setItem('app_program_start', toISO(defaultProgramStart()));
-            const todayKey = toISO(new Date());
-            if (storage.getItem('app_last_open_date') !== todayKey) {
-                jumpToToday();
-                storage.setItem('app_last_open_date', todayKey);
-            }
+            checkDayRollover();
             document.getElementById('start-date').value = toISO(getProgramStart());
             document.getElementById('wtime').value = storage.getItem('app_workout_time') || '08:00';
             document.getElementById('target').value = getTarget();
+            document.getElementById('sync-url').value = storage.getItem('app_sync_url') || '';
+            document.getElementById('sync-key').value = storage.getItem('app_sync_key') || '';
             renderAll();
+            refreshSyncStatus();
+            if (syncConfig()) {
+                if (!storage.getItem('app_pulled') && !storage.getItem('app_weights')) pullFromNotion(true);
+                syncSoon();
+            }
 
             const savedScroll = storage.getItem('app_scroll_y');
             if (savedScroll) setTimeout(() => window.scrollTo({ top: parseInt(savedScroll), behavior: 'instant' }), 50);
@@ -391,9 +426,15 @@
             // Keep "now" fresh while the app is open
             setInterval(() => {
                 const a = document.activeElement;
+                if (checkDayRollover()) { renderAll(); return; }
                 if (currentView === 'today' && !(a && a.tagName === 'INPUT')) renderMain();
             }, 60000);
-            document.addEventListener('visibilitychange', () => { if (!document.hidden) renderAll(); });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) return;
+                checkDayRollover();
+                renderAll();
+                syncSoon();
+            });
         }
 
         function renderAll() {
@@ -620,11 +661,13 @@
             const v = Math.round(parseFloat(raw) * 10) / 10;
             if (!isFinite(v) || v < 20 || v > 300) { showToast('Enter your weight in kg'); return; }
             const w = getWeights(); w[iso] = v; saveWeights(w);
+            markDirty(iso);
             showToast(`Saved ${v} kg`);
             renderMain();
         }
         function clearWeight(iso) {
             const w = getWeights(); delete w[iso]; saveWeights(w);
+            markDirty(iso);
             showToast('Weigh-in cleared');
             renderMain();
         }
@@ -757,9 +800,262 @@
                 ${weeklyBars()}`;
         }
 
+
+        // ---------- Backup, restore & Notion summary ----------
+        const BACKUP_KEYS = ['app_weights', 'app_target_weight', 'app_program_start', 'app_workout_time'];
+        function isBackupKey(k) { return /^w\d+-/.test(k) || BACKUP_KEYS.includes(k); }
+        function backupText() {
+            const data = {};
+            storage.keys().filter(isBackupKey).forEach(k => { data[k] = storage.getItem(k); });
+            return JSON.stringify({ app: 'workout-tracker', version: 1, exported: new Date().toISOString(), data });
+        }
+        async function copyText(text, message) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(message);
+            } catch (e) {
+                const box = document.getElementById('restore-box');
+                const ta = document.getElementById('restore-text');
+                box.hidden = false; ta.value = text; ta.focus(); ta.select();
+                showToast('Select all, then copy');
+            }
+        }
+        function copyBackup() { copyText(backupText(), 'Backup copied'); }
+        function downloadBackup() {
+            const blob = new Blob([backupText()], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `workout-tracker-backup-${toISO(new Date())}.json`;
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+            showToast('Backup saved');
+        }
+        function toggleRestore() {
+            const box = document.getElementById('restore-box');
+            box.hidden = !box.hidden;
+            if (!box.hidden) { const ta = document.getElementById('restore-text'); ta.value = ''; ta.focus(); }
+        }
+        function loadRestoreFile(input) {
+            const f = input.files[0];
+            if (!f) return;
+            const r = new FileReader();
+            r.onload = () => {
+                document.getElementById('restore-box').hidden = false;
+                document.getElementById('restore-text').value = String(r.result);
+                showToast('File loaded. Tap Restore');
+            };
+            r.readAsText(f);
+            input.value = '';
+        }
+        let restoreArmed = false, restoreTimer = null;
+        function restoreFromText() {
+            const btn = document.getElementById('restore-btn');
+            let parsed;
+            try { parsed = JSON.parse(document.getElementById('restore-text').value); } catch (e) { parsed = null; }
+            if (!parsed || parsed.app !== 'workout-tracker' || typeof parsed.data !== 'object' || !parsed.data) {
+                showToast('Not a valid backup');
+                return;
+            }
+            if (!restoreArmed) {
+                restoreArmed = true;
+                btn.textContent = 'Tap again to replace this device’s data';
+                restoreTimer = setTimeout(() => { restoreArmed = false; btn.textContent = 'Restore backup'; }, 4000);
+                return;
+            }
+            clearTimeout(restoreTimer);
+            restoreArmed = false;
+            btn.textContent = 'Restore backup';
+            storage.keys().filter(isBackupKey).forEach(k => storage.removeItem(k));
+            Object.keys(parsed.data).filter(isBackupKey).forEach(k => storage.setItem(k, String(parsed.data[k])));
+            storage.setItem('app_schedule_v2', '1');
+            document.getElementById('restore-box').hidden = true;
+            document.getElementById('start-date').value = toISO(getProgramStart());
+            document.getElementById('wtime').value = storage.getItem('app_workout_time') || '08:00';
+            document.getElementById('target').value = getTarget();
+            jumpToToday();
+            renderAll();
+            if (syncConfig()) { markAllDirty(); syncSoon(); }
+            showToast('Backup restored');
+        }
+        function notionSummary() {
+            const today = startOfDay(new Date());
+            const doneDates = [];
+            outer:
+            for (let w = 1; w <= TOTAL_WEEKS; w++) {
+                for (let d = 0; d < 7; d++) {
+                    const date = getDayDate(w, d);
+                    if (date > today) break outer;
+                    const n = workoutSchedulesByDay[standardOrder[d]].exercises.length;
+                    let all = true;
+                    for (let i = 0; i < n; i++) if (!isChecked(exKey(w, d, i))) all = false;
+                    if (all) doneDates.push(toISO(date));
+                }
+            }
+            const wts = getWeights();
+            const entries = Object.keys(wts).sort().map(k => `${k}=${wts[k]}`);
+            return `Workout tracker sync (${toISO(new Date())})\nWeigh-ins: ${entries.join('; ') || 'none'}\nWorkouts completed: ${doneDates.join(', ') || 'none'}`;
+        }
+        function copyNotionSummary() { copyText(notionSummary(), 'Summary copied'); }
+
+
+        // ---------- Notion auto-sync (via your own Cloudflare Worker) ----------
+        let syncTimer = null, syncing = false;
+        function syncConfig() {
+            const url = (storage.getItem('app_sync_url') || '').replace(/\/+$/, '');
+            const key = storage.getItem('app_sync_key') || '';
+            return url && key ? { url, key } : null;
+        }
+        function getDirty() { try { return JSON.parse(storage.getItem('app_sync_dirty') || '[]'); } catch (e) { return []; } }
+        function setDirty(list) { storage.setItem('app_sync_dirty', JSON.stringify(Array.from(new Set(list)).sort())); }
+        function markDirty(iso) { if (!syncConfig()) return; const l = getDirty(); l.push(iso); setDirty(l); syncSoon(); }
+        function markAllDirty() {
+            const set = new Set(Object.keys(getWeights()));
+            const today = startOfDay(new Date());
+            for (let w = 1; w <= TOTAL_WEEKS; w++) for (let d = 0; d < 7; d++) {
+                const date = getDayDate(w, d);
+                if (date > today) continue;
+                const rec = dayRecord(toISO(date));
+                if (rec.workoutDone || rec.mealsLogged > 0) set.add(toISO(date));
+            }
+            setDirty(Array.from(set));
+        }
+        function dateFromKey(key) {
+            const m = key.match(/^w(\d+)-(?:d(\d+)-ex|diet-(\d+)-)/);
+            if (!m) return null;
+            return toISO(getDayDate(+m[1], +(m[2] !== undefined ? m[2] : m[3])));
+        }
+        function posForISO(iso) {
+            const diff = Math.round((parseISO(iso) - getProgramStart()) / 86400000);
+            if (diff < 0 || diff >= TOTAL_WEEKS * 7) return null;
+            return { w: Math.floor(diff / 7) + 1, d: diff % 7 };
+        }
+        function dayRecord(iso) {
+            const pos = posForISO(iso);
+            const rec = { date: iso, weight: weightFor(iso), workoutDone: false, mealsLogged: 0 };
+            if (!pos) return rec;
+            const name = standardOrder[pos.d];
+            const exN = workoutSchedulesByDay[name].exercises.length;
+            let all = exN > 0;
+            for (let i = 0; i < exN; i++) if (!isChecked(exKey(pos.w, pos.d, i))) all = false;
+            rec.workoutDone = all;
+            for (let i = 0; i < dietSchedulesByDay[name].length; i++) if (isChecked(mealKey(pos.w, pos.d, i))) rec.mealsLogged++;
+            return rec;
+        }
+        function setSyncStatus(text) { const el = document.getElementById('sync-status'); if (el) el.textContent = text; }
+        function refreshSyncStatus() {
+            if (!syncConfig()) { setSyncStatus('Not set up'); return; }
+            const last = storage.getItem('app_sync_last');
+            const dirty = getDirty().length;
+            setSyncStatus(dirty ? `${dirty} day${dirty === 1 ? '' : 's'} waiting` : last ? `Synced ${fmtClock(+last)}` : 'Connected');
+        }
+        function syncSoon() {
+            if (!syncConfig()) return;
+            clearTimeout(syncTimer);
+            syncTimer = setTimeout(runSync, 3000);
+        }
+        async function runSync() {
+            const cfg = syncConfig();
+            if (!cfg || syncing) return;
+            const dirty = getDirty();
+            if (!dirty.length) { refreshSyncStatus(); return; }
+            syncing = true; setSyncStatus('Syncing…');
+            try {
+                for (let i = 0; i < dirty.length; i += 20) {
+                    const chunk = dirty.slice(i, i + 20);
+                    const res = await fetch(`${cfg.url}/sync`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json', 'X-Sync-Key': cfg.key },
+                        body: JSON.stringify({ days: chunk.map(dayRecord) })
+                    });
+                    if (!res.ok) throw new Error(res.status === 401 ? 'Wrong sync key' : `Error ${res.status}`);
+                    const left = getDirty().filter(x => !chunk.includes(x));
+                    setDirty(left);
+                }
+                const n = nowMinutes();
+                storage.setItem('app_sync_last', n);
+                refreshSyncStatus();
+            } catch (e) {
+                setSyncStatus(`Sync failed: ${e.message === 'Failed to fetch' ? 'offline?' : e.message}. Will retry`);
+            } finally {
+                syncing = false;
+            }
+        }
+        function syncNow() {
+            if (!syncConfig()) { showToast('Add your Worker URL and key first'); return; }
+            markAllDirty();
+            clearTimeout(syncTimer);
+            runSync();
+        }
+        async function pullFromNotion(silent) {
+            const cfg = syncConfig();
+            if (!cfg) { if (!silent) showToast('Add your Worker URL and key first'); return false; }
+            try {
+                const res = await fetch(`${cfg.url}/pull`, { headers: { 'X-Sync-Key': cfg.key } });
+                if (!res.ok) throw new Error(res.status === 401 ? 'Wrong sync key' : `Error ${res.status}`);
+                const data = await res.json();
+                const weights = getWeights();
+                let added = 0;
+                (data.days || []).forEach(d => {
+                    if (typeof d.weight === 'number' && weights[d.date] === undefined) { weights[d.date] = d.weight; added++; }
+                    const pos = posForISO(d.date);
+                    if (pos && d.workoutDone) {
+                        const name = standardOrder[pos.d];
+                        const n = workoutSchedulesByDay[name].exercises.length;
+                        let any = false;
+                        for (let i = 0; i < n; i++) if (isChecked(exKey(pos.w, pos.d, i))) any = true;
+                        if (!any) { for (let i = 0; i < n; i++) storage.setItem(exKey(pos.w, pos.d, i), true); added++; }
+                    }
+                });
+                saveWeights(weights);
+                storage.setItem('app_pulled', '1');
+                renderAll();
+                if (!silent) showToast(added ? `Pulled ${added} update${added === 1 ? '' : 's'} from Notion` : 'Already up to date');
+                return true;
+            } catch (e) {
+                if (!silent) showToast(`Pull failed: ${e.message === 'Failed to fetch' ? 'offline?' : e.message}`);
+                return false;
+            }
+        }
+        async function connectSync() {
+            const url = document.getElementById('sync-url').value.trim().replace(/\/+$/, '');
+            const key = document.getElementById('sync-key').value.trim();
+            if (!/^https:\/\//.test(url) || !key) { showToast('Enter the Worker URL and sync key'); return; }
+            storage.setItem('app_sync_url', url);
+            storage.setItem('app_sync_key', key);
+            setSyncStatus('Connecting…');
+            const ok = await pullFromNotion(true);
+            if (!ok) { setSyncStatus('Could not connect. Check URL and key'); showToast('Could not connect'); return; }
+            markAllDirty();
+            await runSync();
+            showToast('Connected to Notion');
+        }
+        function disconnectSync() {
+            ['app_sync_url', 'app_sync_key', 'app_sync_dirty', 'app_sync_last'].forEach(k => storage.removeItem(k));
+            document.getElementById('sync-url').value = '';
+            document.getElementById('sync-key').value = '';
+            refreshSyncStatus();
+            showToast('Sync disconnected');
+        }
+        // New calendar day: jump to today and catch up yesterday + today
+        function checkDayRollover() {
+            const todayKey = toISO(new Date());
+            const last = storage.getItem('app_last_open_date');
+            if (last === todayKey) return false;
+            jumpToToday();
+            storage.setItem('app_last_open_date', todayKey);
+            if (syncConfig()) {
+                const y = startOfDay(new Date()); y.setDate(y.getDate() - 1);
+                const l = getDirty(); l.push(toISO(y), todayKey); setDirty(l);
+                syncSoon();
+            }
+            return true;
+        }
+
         // ---------- Actions ----------
         function toggleKey(key, checked) {
             storage.setItem(key, checked);
+            const iso = dateFromKey(key);
+            if (iso) markDirty(iso);
             if (checked) {
                 showToast('Done');
                 try { confetti({ particleCount: 24, spread: 55, origin: { y: 0.85 }, disableForReducedMotion: true }); } catch (e) {}
@@ -796,6 +1092,7 @@
             for (let d = 0; d < 7; d++) {
                 for (let e = 0; e < 5; e++) storage.removeItem(exKey(currentWeek, d, e));
                 for (let m = 0; m < 5; m++) storage.removeItem(mealKey(currentWeek, d, m));
+                markDirty(toISO(getDayDate(currentWeek, d)));
             }
             expandedKey = undefined;
             renderAll();
